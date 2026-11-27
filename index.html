@@ -51,7 +51,7 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .brand svg{width:30px;height:30px}
 .brand b{font-family:var(--serif);font-size:21px;letter-spacing:-.01em;display:block;line-height:1.1}
 .brand span{display:block;font-size:11.5px;color:var(--muted);margin-top:-1px}
-.search{position:relative;flex:1 1 240px;min-width:180px;max-width:420px}
+.search{position:relative;flex:1 1 200px;min-width:150px;max-width:420px}
 .search input{width:100%;padding:10px 14px 10px 38px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;outline:none}
 .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
@@ -64,7 +64,7 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .res small{color:var(--muted);font-size:12.5px}
 .nores{padding:12px 14px;color:var(--muted);font-size:14px}
 .navbtn{display:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;cursor:pointer}
-.toplinks{display:flex;gap:2px;flex-shrink:1;min-width:0}
+.toplinks{display:flex;gap:2px;flex-shrink:0}
 .toplinks a{padding:7px 8px;border-radius:8px;text-decoration:none;font-size:13.5px;color:var(--muted);font-weight:500;white-space:nowrap}
 .toplinks a:hover,.toplinks a.on{background:var(--soft);color:var(--ink)}
 .layout{display:grid;grid-template-columns:290px 1fr;max-width:1400px;margin:0 auto;min-height:calc(100vh - 60px)}
@@ -371,6 +371,9 @@ body.noalt .altonly{display:none!important}
 
 a.card.feature{display:flex}
 @media (max-width:1460px){.toplinks .opt{display:none}}
+@media (max-width:1380px){.brand span{display:none}}
+@media (max-width:1200px){.toplinks .opt2{display:none}}
+@media (max-width:1100px){.toplinks a{padding:7px 6px}}
 @media (max-width:900px){a.card.feature{display:block}}
 .ocell{min-width:0}
 </style>
@@ -390,7 +393,7 @@ a.card.feature{display:flex}
     <a href="#therapies" data-v="therapies" class="opt">Treatments</a>
     <a href="#connections" data-v="connections" class="opt">Connections</a>
     <a href="#symptoms" data-v="symptoms">Symptoms</a>
-    <a href="#labs" data-v="labs">Biomarkers</a>
+    <a href="#labs" data-v="labs" class="opt2">Biomarkers</a>
     <a href="#updates" data-v="updates">What's new</a>
   </nav>
   <div class="search">
@@ -400,7 +403,7 @@ a.card.feature{display:flex}
   </div>
   <div class="header-tools">
     <button class="themesw" id="themesw" data-mode="system" title="Toggle color theme (system / light / dark)" aria-label="Toggle color theme"><span class="knob"></span><span class="lbl">Theme</span></button>
-    <button class="altsw" id="altsw" aria-pressed="true" title="Show or hide integrative and supportive care"><span class="knob"></span><span class="lbl">Integr.</span></button>
+    <button class="altsw" id="altsw" aria-pressed="true" title="Show or hide integrative and supportive care"><span class="knob"></span><span class="lbl">Integrative</span></button>
   </div>
 </div></header>
 <div class="reviewbar" role="status"><div class="reviewbar-in"><span><b>Evidence status:</b> approvals, trial results and cell therapies checked weekly, last on <span id="chk">Nov 26, 2026</span>; survival data from ACS Cancer Facts &amp; Figures 2026; educational resource, not clinician-reviewed.</span><a href="#about">Sources &amp; limitations →</a></div></div>
@@ -412,6 +415,8 @@ a.card.feature{display:flex}
 <button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 const pm = t => "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(t);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const ctUrl = d => "https://clinicaltrials.gov/search?cond=" + encodeURIComponent(d.ct || d.name.replace(/\s*\([^)]*\)/g, "")) + "&aggFilters=status:rec";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // ===== Cancer data, part 1: blood & lymph =====
 // stg.rows: [stage label, what it means, 5-year survival % (number or [low, high]), treatment goal]
@@ -642,7 +647,7 @@ upd:["Aug 26, 2026: FDA approved daraxonrasib (Rasonque) for metastatic pancreat
 tags:["jaundice","abdominal pain","back pain","weight loss","new diabetes","itching","poor appetite"],
 refs:[["AACR: FDA approves daraxonrasib as first RAS inhibitor for pancreatic cancer","https://www.aacr.org/patients-caregivers/progress-against-cancer/fda-approves-daraxonrasib-as-first-ras-inhibitor-for-pancreatic-cancer/"],["NewYork-Presbyterian: New FDA-approved oral therapy for metastatic pancreatic cancer","https://www.nyp.org/advances/article/cancer/new-fda-approved-oral-therapy-improves-survival-for-metastatic-pancreatic-cancer"],["Conroy T, et al. FOLFIRINOX or Gemcitabine as Adjuvant Therapy for Pancreatic Cancer. N Engl J Med. 2018",pm("FOLFIRINOX or Gemcitabine as Adjuvant Therapy for Pancreatic Cancer")]]};
 
-C.gastric = {name:"Gastric & Gastroesophageal Junction Cancer", abbr:"Gastric", aka:"Stomach cancer; GEJ adenocarcinoma",
+C.gastric = {name:"Gastric & Gastroesophageal Junction Cancer", ct:"Gastric Cancer", abbr:"Gastric", aka:"Stomach cancer; GEJ adenocarcinoma",
 who:"More common in East Asia; linked to H. pylori", bm:"HER2, PD-L1 (CPS), MSI-H/dMMR, Claudin 18.2, FGFR2b, EBV", mods:["io","targeted","adc","cart","chemo"],
 ov:"Adenocarcinoma of the stomach or where the esophagus meets the stomach. Rates have fallen in the US with less H. pylori, but cancers of the gastroesophageal junction and in younger adults persist. Biomarkers now guide first-line therapy: HER2, PD-L1, and Claudin 18.2 — which in June 2026 became the target of the world's first CAR-T approved for a solid tumor (in China).",
 sx:["Indigestion or upper abdominal pain that persists","Feeling full after small meals; nausea, vomiting","Difficulty swallowing (GEJ tumors)","Weight loss, anemia, black stools"],
@@ -811,7 +816,7 @@ upd:["Oct 22, 2026: Full INTerpath-001 results at ESMO: intismeran + pembrolizum
 tags:["changing mole","skin lesion","dark nail streak","lump","swollen lymph nodes","headache"],
 refs:[["OncLive: Adjuvant intismeran plus pembrolizumab improves RFS and DMFS (Oct 2026)","https://www.onclive.com/view/adjuvant-intismeran-autogene-plus-pembrolizumab-improves-rfs-and-dmfs-in-melanoma"],["Wolchok JD, et al. Final, 10-Year Outcomes with Nivolumab plus Ipilimumab in Advanced Melanoma. N Engl J Med. 2025",pm("Final, 10-Year Outcomes with Nivolumab plus Ipilimumab in Advanced Melanoma")],["Blank CU, et al. Neoadjuvant Nivolumab and Ipilimumab in Resectable Stage III Melanoma (NADINA). N Engl J Med. 2024",pm("Neoadjuvant Nivolumab and Ipilimumab in Resectable Stage III Melanoma")],["Healio: Early findings on cellular therapy for solid tumors (lifileucel)","https://www.healio.com/news/hematology-oncology/20240722/early-findings-suggest-cart-for-solid-tumors-may-advance-beyond-very-nascent-stage"]]};
 
-C.hnscc = {name:"Head & Neck Squamous Cell Carcinoma", abbr:"Head & neck", aka:"Oral cavity, oropharynx (tonsil, base of tongue), larynx and hypopharynx cancer",
+C.hnscc = {name:"Head & Neck Squamous Cell Carcinoma", ct:"Head and Neck Squamous Cell Carcinoma", abbr:"Head & neck", aka:"Oral cavity, oropharynx (tonsil, base of tongue), larynx and hypopharynx cancer",
 who:"Smoking and alcohol; HPV drives most oropharynx cancer, now common in middle-aged men", bm:"HPV/p16 status, PD-L1 (CPS), EGFR", mods:["io","targeted","chemo","rad"],
 ov:"Cancers of the mouth, throat and voice box. HPV-positive oropharyngeal cancer has a much better outlook than tobacco-related cancers. Treatment balances cure with preserving speech and swallowing. In November 2026 the FDA approved the first new drug in 10 years for recurrent/metastatic disease after immunotherapy.",
 sx:["A sore or ulcer in the mouth that doesn't heal; red or white patch","Persistent sore throat, painful swallowing, ear pain on one side","Hoarseness for more than 3 weeks","A painless lump in the neck"],
@@ -1130,7 +1135,7 @@ const short = n => n.replace(/\s*\(.*$/, "");
 const openAreas = new Set();
 let ALT_ON = true;
 try { ALT_ON = localStorage.getItem("oncoatlas.alt") !== "off"; } catch (e) {}
-function applyAlt() { document.body.classList.toggle("noalt", !ALT_ON); const b = $("#altsw"); b.setAttribute("aria-pressed", ALT_ON); b.querySelector(".lbl").textContent = ALT_ON ? "Integr. on" : "Integr. off"; b.title = "Integrative & supportive care: " + (ALT_ON ? "shown" : "hidden") + " (click to toggle)"; }
+function applyAlt() { document.body.classList.toggle("noalt", !ALT_ON); const b = $("#altsw"); b.setAttribute("aria-pressed", ALT_ON); b.querySelector(".lbl").textContent = ALT_ON ? "Integrative: on" : "Integrative: off"; b.title = "Integrative & supportive care: " + (ALT_ON ? "shown" : "hidden") + " (click to toggle)"; }
 $("#altsw").addEventListener("click", () => { ALT_ON = !ALT_ON; try { localStorage.setItem("oncoatlas.alt", ALT_ON ? "on" : "off"); } catch (e) {} applyAlt(); const y = window.scrollY; render(true); window.scrollTo({top: y}); });
 const evBadge = e => `<span class="ev" style="color:${EV[e][1]};background:${EV[e][2]}">${EV[e][0]}</span>`;
 const dchip = (id, cls = "") => { const d = BYID[id]; return d ? `<a class="dchip ${cls}" href="#${d.id}" style="--c:${d.area.color}"><span class="dot" style="background:${d.area.color}"></span>${esc(d.abbr || short(d.name))}</a>` : ""; };
@@ -1190,7 +1195,7 @@ function cxBlock(d) {
   return `<div class="card cxcard">
     ${byType.length ? byType.map(([k, v]) => `<div class="cxgroup"><div class="cxh"><span class="lg" style="background:${REL_TYPES[k][1]}"></span>${REL_TYPES[k][0]}</div>
       ${v.map(g => `<div class="gline"><b>${esc(g[1])}</b>${g[3] ? `<div class="muted" style="font-size:13px">${esc(g[3])}</div>` : ""}<div class="chipline">${g[2].filter(x => x !== d.id).map(x => dchip(x)).join("") || `<span class="muted">Specific to this cancer</span>`}</div></div>`).join("")}</div>`).join("") : `<p class="muted">No shared links recorded yet.</p>`}
-    <div class="cxfoot"><a href="#connections" data-focus="${d.id}">See ${esc(d.abbr || short(d.name))} on the connections map (${rs.length} links) →</a></div>
+    <div class="cxfoot"><a href="#connections" data-focus="${d.id}">See ${esc(d.abbr || short(d.name))} on the connections map (${plural(rs.length, "link")}) →</a></div>
   </div>`;
 }
 
@@ -1231,6 +1236,7 @@ function vHome() {
   <p class="secnote">5-year relative survival at stage I and stage IV (SEER, 2015–2021). Open <a href="#outlook" style="color:var(--accent);text-decoration:none">Stage &amp; outlook</a> for every stage and cancer.</p>
   <div class="card glance">${s4.sort((a, b) => mid(b[2]) - mid(a[2])).map(([d, a, b]) => `<a href="#${d.id}" class="glrow"><span class="glnm"><span class="dot" style="background:${d.area.color}"></span>${esc(d.abbr)}</span><span class="glbar"><i style="width:${mid(a)}%;background:${tierOf(a).c};opacity:.35"></i><i style="width:${mid(b)}%;background:${tierOf(b).c}"></i></span><span class="glv">${pctTxt(a)} → <b>${pctTxt(b)}</b></span></a>`).join("")}
     <div class="gllegend"><span><i style="opacity:.35;background:var(--muted)"></i>Stage I</span><span><i style="background:var(--muted)"></i>Stage IV</span></div></div>
+  ${(() => { const out = DIS.filter(d => !s4.some(([x]) => x === d)); return out.length ? `<p class="secnote" style="margin-top:8px">Not shown: ${out.map(d => `<a href="#${d.id}" style="color:var(--accent);text-decoration:none">${esc(d.abbr)}</a>`).join(", ")} — these are staged differently (for example by risk group or blood counts rather than I–IV) or lack comparable registry data; their outlook is on each cancer's page.</p>` : ""; })()}
   <div class="emerg">
     <h3>Cancer emergencies — get same-day or emergency care</h3>
     ${list(EMERG, "#c92a2a")}
@@ -1239,13 +1245,13 @@ function vHome() {
   <div class="grid">${AREAS.map(a => `
     <a class="card acard" style="--c:${a.color}" href="#${a.id}">
       <b>${esc(a.name)}</b><p>${esc(a.blurb)}</p>
-      <span class="n">${a.subs.reduce((t, s) => t + s.diseases.length, 0)} cancers · ${esc(a.spec)} →</span>
+      <span class="n">${plural(a.subs.reduce((t, s) => t + s.diseases.length, 0), "cancer")} · ${esc(a.spec)} →</span>
     </a>`).join("")}
   </div>
   <h2>Browse by type of treatment</h2>
   <p class="secnote">The same kind of therapy often works across very different cancers — and each has its own side-effect pattern.</p>
   <div class="grid">${Object.entries(MODS).map(([k, m]) => `
-    <a class="card acard" style="--c:${m.color}" href="#mod-${k}"><b>${esc(m.name)}</b><p>${esc(m.d)}</p><span class="n">${DIS.filter(d => d.mods.includes(k)).length} cancers →</span></a>`).join("")}
+    <a class="card acard" style="--c:${m.color}" href="#mod-${k}"><b>${esc(m.name)}</b><p>${esc(m.d)}</p><span class="n">${plural(DIS.filter(d => d.mods.includes(k)).length, "cancer")} →</span></a>`).join("")}
   </div>
   <h2>Reference tools</h2>
   <div class="grid">
@@ -1306,6 +1312,7 @@ function vDisease(d) {
   <h2 class="sec" id="sec-tx">Treatment by stage and situation</h2>
   ${d.tx.filter(([, items]) => items.length).map(([t, items]) => `<div class="card txg" style="--c:${c};margin-bottom:12px"><h3>${esc(t)}</h3>${list(items, c)}</div>`).join("")}
   ${has(d, "nx") ? `<h2 class="sec" id="sec-nx">Newest therapies &amp; what's in trials</h2><p class="secnote">Purple rows are cell therapies (CAR-T, TCR-T, TIL). Investigational treatments are available only in clinical trials — ask about trials at a cancer center.</p>${nxTable(d)}` : ""}
+  <p class="secnote" style="margin-top:10px"><a class="xlink" href="${ctUrl(d)}" target="_blank" rel="noopener">Find recruiting clinical trials for this cancer on ClinicalTrials.gov ↗</a> — filter by location, phase and biomarker there.</p>
   <h2 class="sec" id="sec-cx">Connections to other cancers</h2>
   <p class="secnote">Shared drug targets, inherited syndromes, risk factors, and transformations linking ${esc(short(d.name))} to other cancers.</p>
   ${cxBlock(d)}
@@ -1438,7 +1445,7 @@ function drawNet() {
     h += `<path class="edge" d="M${A.x} ${A.y} Q${cx} ${cy} ${B.x} ${B.y}" stroke="${REL_TYPES[t][1]}" stroke-width="${on ? 2.6 : 1.2}" fill="none" opacity="${op}"><title>${esc(BYID[p].abbr)} – ${esc(BYID[q].abbr)}: ${esc(n)}</title></path>`; });
   DIS.forEach(d => { const P = pos[d.id], dim = sel && !linked.has(d.id), r = 5 + Math.sqrt(deg(d.id)) * 1.3;
     const deg2 = P.a * 180 / Math.PI, flip = Math.cos(P.a) < 0, lx = Cc + (R + r + 8) * Math.cos(P.a), ly = Cc + (R + r + 8) * Math.sin(P.a);
-    h += `<g class="node${d.id === sel ? " sel" : ""}" data-n="${d.id}" opacity="${dim ? 0.25 : 1}" tabindex="0" role="button" aria-label="${esc(d.name)}"><circle cx="${P.x}" cy="${P.y}" r="${r}" fill="${colOf(d)}" stroke="var(--panel)" stroke-width="1.5"/><text x="${lx}" y="${ly}" transform="rotate(${flip ? deg2 + 180 : deg2} ${lx} ${ly})" text-anchor="${flip ? "end" : "start"}" dominant-baseline="middle" font-weight="${d.id === sel || linked.has(d.id) ? 700 : 500}">${esc(d.abbr)}</text><title>${esc(d.name)} — ${deg(d.id)} links</title></g>`; });
+    h += `<g class="node${d.id === sel ? " sel" : ""}" data-n="${d.id}" opacity="${dim ? 0.25 : 1}" tabindex="0" role="button" aria-label="${esc(d.name)}"><circle cx="${P.x}" cy="${P.y}" r="${r}" fill="${colOf(d)}" stroke="var(--panel)" stroke-width="1.5"/><text x="${lx}" y="${ly}" transform="rotate(${flip ? deg2 + 180 : deg2} ${lx} ${ly})" text-anchor="${flip ? "end" : "start"}" dominant-baseline="middle" font-weight="${d.id === sel || linked.has(d.id) ? 700 : 500}">${esc(d.abbr)}</text><title>${esc(d.name)} — ${plural(deg(d.id), "link")}</title></g>`; });
   svg.innerHTML = h;
   const used = [...new Set(DIS.map(d => d.mods[0]))];
   $("#netlegend").innerHTML = NET.color === "area" ? AREAS.map(a => `<span><span class="lg" style="background:${a.color}"></span>${esc(a.short)}</span>`).join("") : used.map(k => `<span><span class="lg" style="background:${MODS[k].color}"></span>${esc(MODS[k].short)}</span>`).join("");
@@ -1446,7 +1453,7 @@ function drawNet() {
   if (!sel) { const top = DIS.map(d => [d, deg(d.id)]).sort((a, b) => b[1] - a[1]).slice(0, 8);
     info.innerHTML = `<h3>Most connected cancers</h3><div class="chipline">${top.map(([d, n]) => `<button class="dchip pick" data-pick="${d.id}" style="--c:${d.area.color}"><span class="dot" style="background:${d.area.color}"></span>${esc(d.abbr)} · ${n}</button>`).join("")}</div><p class="secnote" style="margin:10px 0 0">Or pick any cancer: <select id="netpick"><option value="">Choose…</option>${DIS.slice().sort((a, b) => a.name.localeCompare(b.name)).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join("")}</select></p>`; return; }
   const d = BYID[sel], v = relsOf(sel).filter(r => NET.types.has(r.t));
-  info.innerHTML = `<h3><a href="#${d.id}">${esc(d.name)} →</a></h3><div class="muted" style="margin:-4px 0 8px">${esc(d.area.name)} · ${v.length} links shown</div>
+  info.innerHTML = `<h3><a href="#${d.id}">${esc(d.name)} →</a></h3><div class="muted" style="margin:-4px 0 8px">${esc(d.area.name)} · ${plural(v.length, "link")} shown</div>
     ${v.map(r => `<div class="cxrow"><span class="lg" title="${esc(REL_TYPES[r.t][0])}" style="background:${REL_TYPES[r.t][1]}"></span>${dchip(r.o)}<span>${esc(r.n)}</span></div>`).join("") || `<p class="muted">No links of the selected types.</p>`}`;
 }
 function netEvents() {

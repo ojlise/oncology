@@ -364,6 +364,9 @@
   }
 
   function route() {
+    // The original Atlas router rebuilds the sidebar on every hash change.
+    // Re-add the Learning Center navigation after that render has completed.
+    addNav();
     const hash = location.hash.slice(1) || "home";
     if (hash === "learn") renderHub();
     else if (hash.startsWith("learn-")) {

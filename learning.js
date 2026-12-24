@@ -316,8 +316,8 @@
       </section>
       <h2>Choose a learning pathway</h2>
       <div class="learn-paths">
-        <button class="learn-path" data-audience="public"><b>Patient & public pathway</b><span>Plain-language explanations, diagnosis, staging, treatment basics, supportive care and questions to discuss with a care team.</span></button>
-        <button class="learn-path" data-audience="science"><b>Science & research pathway</b><span>Molecular biology, genetics, immunology, tumor evolution, clinical evidence and emerging therapies.</span></button>
+        <button class="learn-path" data-audience="public" aria-pressed="${audience==="public"}" ${audience==="public"?'style="border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)"':""}><b>Patient & public pathway</b><span>Plain-language explanations, diagnosis, staging, treatment basics, supportive care and questions to discuss with a care team.</span></button>
+        <button class="learn-path" data-audience="science" aria-pressed="${audience==="science"}" ${audience==="science"?'style="border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)"':""}><b>Science & research pathway</b><span>Molecular biology, genetics, immunology, tumor evolution, clinical evidence and emerging therapies.</span></button>
       </div>
       <div class="learn-feature"><b>One connected learning journey</b><p style="margin:5px 0 0;color:var(--muted)">Cancer biology → diagnosis → staging → treatment selection → response and resistance → outcomes and survivorship.</p></div>
       <div class="learn-toolbar">
@@ -325,6 +325,8 @@
         ${areas.map(a=>`<button class="learn-filter ${activeFilter===a?'active':''}" data-filter="${esc(a)}">${esc(a)}</button>`).join("")}
       </div>
       <div class="learn-grid" id="learn-grid">${visible.length ? visible.map(topicCard).join("") : `<div class="learn-empty">No topics match. Try a broader search or choose All.</div>`}</div>
+      <h2>Interactive tools and research</h2>
+      <div class="grid">${window.ONCO_PAGES.filter(p=>p.id!=="learn").map(p=>`<a class="card dcard" href="#${p.id}"><b>${esc(p.t)}</b><p>${esc(p.d)}</p></a>`).join("")}</div>
       <h2>How to read the evidence</h2>
       <div class="learn-evidence">
         <div class="evidence-level"><b>Established clinical practice</b><span>Supported by guidelines and substantial clinical evidence; standard use depends on cancer type and setting.</span></div>
@@ -338,7 +340,7 @@
       <div class="learn-note">Educational resource only; not a diagnostic tool or a substitute for advice from an oncology professional. Research and approvals change frequently. Pages should be reviewed by qualified clinical experts before being used for clinical decisions.</div>
     </div>`;
     root.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;renderHub();}));
-    root.querySelectorAll("[data-audience]").forEach(b=>b.addEventListener("click",()=>{audience=b.dataset.audience==="public"?"public":"science";renderHub();}));
+    root.querySelectorAll("[data-audience]").forEach(b=>b.addEventListener("click",()=>{audience=audience===b.dataset.audience?"both":b.dataset.audience;renderHub();}));
     const inp=root.querySelector("#learn-search");
     inp.addEventListener("input",()=>{searchTerm=inp.value;const pos=inp.selectionStart;renderHub();const next=root.querySelector("#learn-search");next.focus();next.setSelectionRange(pos,pos);});
   }
@@ -364,34 +366,18 @@
   }
 
   function route() {
-    // The original Atlas router rebuilds the sidebar on every hash change.
-    // Re-add the Learning Center navigation after that render has completed.
-    addNav();
     const hash = location.hash.slice(1) || "home";
     if (hash === "learn") renderHub();
     else if (hash.startsWith("learn-")) {
       const t = topics.find(x=>x.id===hash.slice(6));
       if (t) renderTopic(t); else renderHub();
     } else return;
-    const primary = document.querySelector('.toplinks a[data-learn-nav]');
-    if (primary) primary.classList.add("on");
     if (window.matchMedia("(max-width:900px)").matches) document.body.classList.remove("nav");
     window.scrollTo({top:0,behavior:"instant"});
   }
 
-  function addNav() {
-    const top = document.querySelector(".toplinks");
-    if (top && !top.querySelector('[data-learn-nav]')) {
-      const a=document.createElement("a");a.href="#learn";a.textContent="Learn";a.dataset.learnNav="1";a.className="opt";top.insertBefore(a,top.querySelector('[data-v="updates"]'));
-    }
-    const side=document.getElementById("side");
-    if(side && !side.querySelector('[data-learn-side]')){
-      const wrap=document.createElement("div");wrap.className="tlinks";wrap.innerHTML='<h4 style="margin-top:18px">Education</h4><a href="#learn" data-learn-side="1">Learning center</a>';
-      side.appendChild(wrap);
-    }
-  }
-
-  addNav();
+  // Sidebar, top navigation and Home cards come from ONCO_PAGES in index.html.
+  window.ONCO_TOPICS = topics.map(t => ({id: "learn-" + t.id, t: t.title, k: t.intro + " " + t.sections.map(x => x.join(" ")).join(" "), s: "Learning Center"}));
   window.addEventListener("hashchange", route);
   // Initial route runs after the original inline atlas script has rendered.
   route();

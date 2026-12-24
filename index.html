@@ -376,6 +376,14 @@ a.card.feature{display:flex}
 @media (max-width:1100px){.toplinks a{padding:7px 6px}}
 @media (max-width:900px){a.card.feature{display:block}}
 .ocell{min-width:0}
+
+.psub{margin:2px 0 6px 10px;border-left:2px solid var(--line);padding-left:6px}
+.tlinks .psub a{font-size:13px;font-weight:400;color:var(--muted);padding:4px 8px}
+.tlinks .psub a.on{color:var(--ink);font-weight:600}
+#lab-root .hero .note,#stage3-root .s3-hero .s3-note,#stage4-root .s4-hero .s4-note{background:#fff6e6;color:#4a4335;border-color:#e8cfa0}
+#view:focus{outline:none}
+@media (max-width:1300px){.altsw .lbl,.themesw .lbl{display:none}.altsw,.themesw{padding:5px}}
+@media (max-width:640px){.topin{flex-wrap:wrap}.search{order:5;flex:1 1 100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -394,6 +402,7 @@ a.card.feature{display:flex}
     <a href="#connections" data-v="connections" class="opt">Connections</a>
     <a href="#symptoms" data-v="symptoms">Symptoms</a>
     <a href="#labs" data-v="labs" class="opt2">Biomarkers</a>
+    <a href="#learn" data-v="learn">Learn</a>
     <a href="#updates" data-v="updates">What's new</a>
   </nav>
   <div class="search">
@@ -861,7 +870,7 @@ tx:[["Glioblastoma",["Maximal safe resection, then radiation + temozolomide (Stu
 nx:[["CART-EGFR-IL13Rα2 (bivalent)","CAR-T, intrathecal","Phase 1","Tumor shrinkage in recurrent glioblastoma; updated survival with no delayed toxicity at ASCO 2026"],["GD2 CAR-T","CAR-T (diffuse midline glioma)","Phase 1","9 of 11 children improved neurologically; some dramatic tumor shrinkage"],["IL13Rα2 CAR-T","CAR-T, locoregional","Phase 1","65 patients treated with recurrent high-grade glioma"],["Vorasidenib (Voranigo)","Targeted (IDH1/2)","Approved 2024","First targeted therapy for IDH-mutant glioma"]],
 upd:["May 31, 2026: Updated phase 1 results of bivalent CART-EGFR-IL13Rα2 in recurrent glioblastoma showed durable activity and no delayed toxicity (ASCO 2026)."],
 tags:["headache","seizures","weakness","confusion","vision changes","personality change"],
-refs:[["ASCO Post: Bivalent CAR T-cell therapy in recurrent glioblastoma (Oct 2026)","https://www.ascopost.com/articles/2026/10-october/bivalent-car-t-cell-therapy-shows-durable-activity-and-manageable-safety-in-recurrent-glioblastoma/"],["NCI: Experimental CAR T-cell therapy shrinks tumors in children with deadly brain cancer (GD2)","https://www.cancer.gov/news-events/cancer-currents-blog/2025/car-t-cell-therapy-gd2-diffuse-midline-gliomas"],["Brown CE, et al. Locoregional delivery of IL-13Rα2-targeting CAR-T cells in recurrent high-grade glioma. Nat Med. 2024","https://pmc.ncbi.nlm.nih.gov/articles/11031404"],["Stupp R, et al. Radiotherapy plus Concomitant and Adjuvant Temozolomide for Glioblastoma. N Engl J Med. 2005",pm("Radiotherapy plus Concomitant and Adjuvant Temozolomide for Glioblastoma")],["Mellinghoff IK, et al. Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma (INDIGO). N Engl J Med. 2023",pm("Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma")]]};
+refs:[["ASCO Post: Bivalent CAR T-cell therapy in recurrent glioblastoma (Oct 2026)","https://www.ascopost.com/articles/2026/10-october/bivalent-car-t-cell-therapy-shows-durable-activity-and-manageable-safety-in-recurrent-glioblastoma/"],["NCI: Experimental CAR T-cell therapy shrinks tumors in children with deadly brain cancer (GD2)","https://www.cancer.gov/news-events/cancer-currents-blog/2025/car-t-cell-therapy-gd2-diffuse-midline-gliomas"],["Brown CE, et al. Locoregional delivery of IL-13Rα2-targeting CAR-T cells in recurrent high-grade glioma. Nat Med. 2024","https://pmc.ncbi.nlm.nih.gov/articles/PMC11031404"],["Stupp R, et al. Radiotherapy plus Concomitant and Adjuvant Temozolomide for Glioblastoma. N Engl J Med. 2005",pm("Radiotherapy plus Concomitant and Adjuvant Temozolomide for Glioblastoma")],["Mellinghoff IK, et al. Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma (INDIGO). N Engl J Med. 2023",pm("Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma")]]};
 
 C.sarcoma = {name:"Soft Tissue Sarcoma", abbr:"Sarcoma", aka:"Liposarcoma, leiomyosarcoma, synovial sarcoma, undifferentiated pleomorphic sarcoma and >50 other subtypes",
 who:"Any age; ~1% of adult cancers", bm:"Subtype-defining fusions (SS18::SSX in synovial sarcoma), MDM2, MAGE-A4 expression, NTRK", mods:["chemo","rad","cell","targeted"],
@@ -1189,8 +1198,20 @@ const short = n => n.replace(/\s*\(.*$/, "");
 const openAreas = new Set();
 let ALT_ON = true;
 try { ALT_ON = localStorage.getItem("oncoatlas.alt") !== "off"; } catch (e) {}
+// ===== Learning & research pages (rendered by learning.js, explore.js, research-lab.js, stage3.js, stage4.js) =====
+// One registry drives the sidebar, Home cards, search and routing. Fields: id, title, short description, search keywords, sub-links.
+window.ONCO_PAGES = [
+  {id: "learn", t: "Learning Center", d: "Guided topics from cancer biology to survivorship.", k: "education basics pathway topics glossary", subs: []},
+  {id: "explore", t: "Interactive Tools", d: "Biomarker explorer, trial finder, TNM concepts and survival statistics explained.", k: "biomarker mutation clinical trials tnm hazard ratio survival prevention screening", subs: [["explore-mutations","Biomarker explorer"],["explore-tnm","TNM staging concepts"],["explore-resistance","How resistance develops"],["explore-trials","Clinical trial finder"],["explore-survival","Survival statistics"]]},
+  {id: "lab", t: "Research Lab", d: "Hands-on models of the tumor ecosystem, immune cells, signaling and treatment response.", k: "simulator simulation tumor evolution microenvironment immune cells signaling network clone clonal", subs: [["lab-microenvironment","Tumor ecosystem"],["lab-immunity","Immune cells"],["lab-network","Signaling network"],["lab-response","Treatment response & evolution"]]},
+  {id: "frontiers", t: "Research Frontiers", d: "Design a CAR-T cell, see how tumors escape immunity, and compare shared targets.", k: "car-t engineering design immunotherapy resistance immune escape antigen loss exhaustion cross-cancer targets ntrk braf her2", subs: [["frontiers-cart","CAR-T engineering"],["frontiers-resistance","Immunotherapy resistance"],["frontiers-compare","Cross-cancer targets"],["frontiers-evidence","Evidence desk"]]},
+  {id: "metabolism", t: "Metabolic Theory", d: "The Warburg effect, mitochondria, ketogenic diets and the Seyfried debate.", k: "warburg glycolysis glucose glutamine ketone ketogenic keto diet mitochondria seyfried lactate press-pulse metabolic therapy", subs: [["metabolism-theories","Two theories"],["metabolism-bioenergetics","Mitochondria & energy"],["metabolism-simulator","Metabolic simulator"],["metabolism-therapy","Metabolic therapy"],["metabolism-evidence","Evidence & debate"]]}
+];
+const pageOf = id => window.ONCO_PAGES.find(p => id === p.id || id.startsWith(p.id + "-"));
+const OLD_LINKS = {"stage3": "frontiers", "stage3-cart": "frontiers-cart", "stage3-resistance": "frontiers-resistance", "stage3-compare": "frontiers-compare", "stage3-evolution": "lab-response", "stage3-metabolism": "metabolism-bioenergetics"};
+function fixOldLink() { const h = location.hash.slice(1), to = OLD_LINKS[h] || (/^stage4(-|$)/.test(h) ? h.replace("stage4", "metabolism") : null); if (to) history.replaceState(null, "", "#" + to); }
 function applyAlt() { document.body.classList.toggle("noalt", !ALT_ON); const b = $("#altsw"); b.setAttribute("aria-pressed", ALT_ON); b.querySelector(".lbl").textContent = ALT_ON ? "Integrative: on" : "Integrative: off"; b.title = "Integrative & supportive care: " + (ALT_ON ? "shown" : "hidden") + " (click to toggle)"; }
-$("#altsw").addEventListener("click", () => { ALT_ON = !ALT_ON; try { localStorage.setItem("oncoatlas.alt", ALT_ON ? "on" : "off"); } catch (e) {} applyAlt(); const y = window.scrollY; render(true); window.scrollTo({top: y}); });
+$("#altsw").addEventListener("click", () => { ALT_ON = !ALT_ON; try { localStorage.setItem("oncoatlas.alt", ALT_ON ? "on" : "off"); } catch (e) {} applyAlt(); if (pageOf(location.hash.slice(1))) return; const y = window.scrollY; render(true); window.scrollTo({top: y}); });
 const evBadge = e => `<span class="ev" style="color:${EV[e][1]};background:${EV[e][2]}">${EV[e][0]}</span>`;
 const dchip = (id, cls = "") => { const d = BYID[id]; return d ? `<a class="dchip ${cls}" href="#${d.id}" style="--c:${d.area.color}"><span class="dot" style="background:${d.area.color}"></span>${esc(d.abbr || short(d.name))}</a>` : ""; };
 const mchip = k => `<a class="mchip" href="#mod-${k}" style="--c:${MODS[k].color}">${esc(MODS[k].short)}</a>`;
@@ -1198,6 +1219,7 @@ const mchip = k => `<a class="mchip" href="#mod-${k}" style="--c:${MODS[k].color
 function renderSide(cur) {
   const curD = DIS.find(d => d.id === cur);
   const curA = curD ? curD.area.id : (AREAS.find(a => a.id === cur) || {}).id;
+  openAreas.clear();
   if (curA) openAreas.add(curA);
   $side.innerHTML = `<h4>By where it starts</h4>` + AREAS.map(a => `
     <div class="tarea ${openAreas.has(a.id) ? "open" : ""}" data-a="${a.id}">
@@ -1209,6 +1231,9 @@ function renderSide(cur) {
     </div>`).join("") +
     `<h4 style="margin-top:18px">Across cancers</h4><div class="tlinks">
       ${[["cart","CAR-T & cell therapy"],["outlook","Stage & outlook ratings"],["therapies","Treatment types"],["connections","Connections map"],["symptoms","Symptom finder"],["labs","Biomarkers & tests"],["drugs","Drug guide"],["integrative","Integrative care"],["updates","What's new"],["about","About & sources"]].map(([k,l]) => `<a href="#${k}" class="${cur === k ? "on" : ""} ${k === "integrative" ? "altonly" : ""}">${esc(l)}</a>`).join("")}
+    </div>` +
+    `<h4 style="margin-top:18px">Learn &amp; explore</h4><div class="tlinks">
+      ${window.ONCO_PAGES.map(p => { const open = pageOf(cur) === p; return `<a href="#${p.id}" class="${open ? "on" : ""}">${esc(p.t)}</a>${open && p.subs.length ? `<div class="psub">${p.subs.map(([k, l]) => `<a href="#${k}" class="${cur === k ? "on" : ""}">${esc(l)}</a>`).join("")}</div>` : ""}`; }).join("")}
     </div>`;
 }
 $side.addEventListener("click", e => {
@@ -1295,6 +1320,9 @@ function vHome() {
     <h3>Cancer emergencies — get same-day or emergency care</h3>
     ${list(EMERG, "#c92a2a")}
   </div>
+  <h2>Learn and explore</h2>
+  <p class="secnote">Go deeper into the science behind the treatments.</p>
+  <div class="grid">${window.ONCO_PAGES.map(p => `<a class="card dcard" href="#${p.id}"><b>${esc(p.t)}</b><p>${esc(p.d)}</p></a>`).join("")}</div>
   <h2>Browse by where the cancer starts</h2>
   <div class="grid">${AREAS.map(a => `
     <a class="card acard" style="--c:${a.color}" href="#${a.id}">
@@ -1650,14 +1678,16 @@ function search(q) {
 }
 
 function render(keep) {
+  fixOldLink();
   let id = location.hash.slice(1) || "home";
   document.body.classList.remove("nav");
   let anchor = null, focus = null;
   if (id.startsWith("mod-")) { focus = id.slice(4); anchor = id; id = "therapies"; }
   if (id === "map" || id.startsWith("cx-")) { anchor = id; id = "connections"; }
-  document.querySelectorAll(".toplinks a").forEach(a => a.classList.toggle("on", a.dataset.v === id));
+  document.querySelectorAll(".toplinks a").forEach(a => a.classList.toggle("on", a.dataset.v === id || (a.dataset.v === "learn" && !!pageOf(id))));
   const views = {home: vHome, cart: vCart, outlook: vOutlook, connections: vConnect, therapies: () => vTherapies(focus), symptoms: vSymptoms, labs: vLabs, drugs: vDrugs, integrative: vInteg, updates: vUpdates, about: vAbout};
   let html, cur = id;
+  if (pageOf(id)) { $view.innerHTML = ""; renderSide(id); if (!keep) window.scrollTo({top: 0}); return; }
   if (views[id]) html = views[id]();
   else { const a = AREAS.find(x => x.id === id), d = BYID[id]; if (a) html = vArea(a); else if (d) html = vDisease(d); else { html = vHome(); cur = "home"; } }
   $view.innerHTML = html;
@@ -1667,6 +1697,7 @@ function render(keep) {
   else if (!keep) window.scrollTo({top: 0});
 }
 window.addEventListener("hashchange", () => render());
+document.querySelector(".skip").addEventListener("click", e => { e.preventDefault(); $view.focus(); $view.scrollIntoView(); });
 
 $view.addEventListener("click", e => {
   const f = e.target.closest("[data-focus]");
@@ -1683,14 +1714,25 @@ $view.addEventListener("click", e => {
   const y = window.scrollY; $view.innerHTML = vSymptoms(); window.scrollTo({top: y});
 });
 
+const SITE_PAGES = [["cart","CAR-T & cell therapy","car-t cart bispecific crs icans cell therapy til tcr"],["outlook","Stage & outlook ratings","survival stage prognosis rating"],["therapies","Treatment types","immunotherapy chemotherapy radiation targeted vaccine"],["connections","Connections map","lynch brca shared risk factors smoking hpv"],["symptoms","Symptom finder","symptoms signs"],["labs","Biomarkers & tests","tumor markers psa cea ctdna mrd galleri msi pd-l1"],["drugs","Drug guide","side effects drugs medicines"],["integrative","Integrative care","diet exercise supplements acupuncture"],["updates","What's new","news approvals fda updates"],["about","About & sources","sources method limitations"]];
+function searchPages(q) {
+  const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (q.trim().length < 2) return [];
+  const all = SITE_PAGES.map(([id, t, k]) => ({id, t, k, s: "Page"})).concat(window.ONCO_PAGES.map(p => ({id: p.id, t: p.t, k: p.d + " " + p.k, s: "Learn & explore"})), window.ONCO_PAGES.flatMap(p => p.subs.map(([id, t]) => ({id, t, k: "", s: p.t}))), window.ONCO_TOPICS || []);
+  return all.map(p => ({p, r: terms.every(x => p.t.toLowerCase().includes(x)) ? 0 : terms.every(x => (p.t + " " + p.k).toLowerCase().includes(x)) ? 1 : 9})).filter(x => x.r < 9).sort((a, b) => a.r - b.r);
+}
 let searchTimer = null;
 $q.addEventListener("input", () => {
   clearTimeout(searchTimer);
   const val = $q.value.trim();
   if (!val) { $res.classList.remove("show"); $q.setAttribute("aria-expanded", "false"); return; }
   searchTimer = setTimeout(() => {
-    const hits = search(val);
-    $res.innerHTML = hits.length ? hits.map(({d, r}) => `<a class="res" role="option" href="#${d.id}"><b>${esc(d.name)}</b><small>${esc(d.area.name)}${r === 2 ? " · mentioned in overview, biomarkers or treatment" : ""}</small></a>`).join("") : `<div class="nores">No matches</div>`;
+    const all = search(val), pages = searchPages(val);
+    const pg = pages.map(({p, r}) => ({r, h: `<a class="res" role="option" href="#${p.id}"><b>${esc(p.t)}</b><small>${esc(p.s)}</small></a>`}));
+    const cancer = ({d, r}) => `<a class="res" role="option" href="#${d.id}"><b>${esc(d.name)}</b><small>${esc(d.area.name)}${r === 2 ? " · mentioned in overview, biomarkers or treatment" : ""}</small></a>`;
+    // Order: cancer names, page titles, cancers by symptom or text, then pages by keyword
+    const out = [].concat(all.filter(x => x.r === 0).map(cancer), pg.filter(x => x.r === 0).slice(0, 4).map(x => x.h), all.filter(x => x.r > 0).slice(0, 7).map(cancer), pg.filter(x => x.r === 1).slice(0, 4).map(x => x.h));
+    $res.innerHTML = out.length ? out.join("") : `<div class="nores">No matches</div>`;
     $res.classList.add("show"); $q.setAttribute("aria-expanded", "true");
   }, 80);
 });

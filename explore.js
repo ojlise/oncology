@@ -68,7 +68,7 @@ median:["Median survival","The time by which half the study population has exper
 };
 function showSurvival(){var s=surv[el("ex-survival").value];el("ex-survival-result").innerHTML="<h3>"+s[0]+"</h3><p>"+s[1]+"</p>"}
 el("ex-survival").addEventListener("change",showSurvival);showSurvival();
-function trialURL(){var p=new URLSearchParams(),c=el("ex-trial-cancer").value.trim(),t=el("ex-trial-term").value.trim(),ph=el("ex-trial-phase").value,st=el("ex-trial-status").value;if(c)p.set("cond",c);if(t)p.set("term",t);if(ph)p.set("aggFilters","phase:"+ph.toLowerCase().replace("phase",""));if(st)p.set("aggFilters",(p.get("aggFilters")?p.get("aggFilters")+",":"")+"status:"+st.toLowerCase().replaceAll("_"," "));el("ex-trial-link").href="https://clinicaltrials.gov/search?"+p.toString()}
+function trialURL(){var p=new URLSearchParams(),c=el("ex-trial-cancer").value.trim(),t=el("ex-trial-term").value.trim(),ph=el("ex-trial-phase").value,st=el("ex-trial-status").value;if(c)p.set("cond",c);if(t)p.set("term",t);var filters=[];if(ph)filters.push("phase:"+ph.toLowerCase().replace("phase",""));if(st)filters.push("status:"+st.toLowerCase().replaceAll("_"," "));if(filters.length)p.set("aggFilters",filters.join(","));el("ex-trial-link").href="https://clinicaltrials.gov/search?"+p.toString()}
 ["ex-trial-cancer","ex-trial-term","ex-trial-phase","ex-trial-status"].forEach(function(id){el(id).addEventListener("input",trialURL);el(id).addEventListener("change",trialURL)});trialURL();
 }
 function addNav(){

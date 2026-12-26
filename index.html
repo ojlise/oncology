@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OncoAtlas — An Interactive Guide to Cancer, Stage-by-Stage Outlook and the Newest Treatments</title>
-<meta name="description" content="Common cancers by organ, with stage I–IV outlook ratings, the newest treatments including CAR-T cell therapy, biomarkers, and how cancers connect.">
+<meta name="description" content="Common cancers by organ, with stage I–IV survival, the newest treatments including CAR-T cell therapy, biomarkers, and how cancers connect.">
 <meta name="theme-color" content="#0b7285" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="OncoAtlas — Cancer stages, outlook and newest treatments">
-<meta property="og:description" content="Interactive oncology atlas: stage-by-stage outlook ratings, CAR-T and cell therapy, targeted drugs, biomarkers and connections across cancers.">
+<meta property="og:description" content="Interactive oncology atlas: stage-by-stage survival, CAR-T and cell therapy, targeted drugs, biomarkers and connections across cancers.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,6 +384,26 @@ a.card.feature{display:flex}
 #view:focus{outline:none}
 @media (max-width:1300px){.altsw .lbl,.themesw .lbl{display:none}.altsw,.themesw{padding:5px}}
 @media (max-width:640px){.topin{flex-wrap:wrap}.search{order:5;flex:1 1 100%;max-width:none}}
+.seer3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.seer3>div{background:var(--panel);padding:12px 16px;border-top:4px solid var(--t)}
+.seer3 small{display:block;color:var(--muted);font-size:12.5px}
+.seer3 b{display:block;font-family:var(--serif);font-size:26px;color:var(--t);line-height:1.15;margin-bottom:4px}
+.seercap{padding:8px 16px;font-size:13px;color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line)}
+.stgval .pl{display:block}
+.stgval{display:flex;flex-wrap:wrap;gap:6px 16px}
+.oval{display:flex;align-items:baseline;gap:5px}.oval small{font-size:11px;color:var(--muted)}
+.modmore{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:14px 0 4px}
+.modmore b{font-size:14px}.modmore p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.evt{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.revline{font-size:12.5px;color:var(--muted);margin:8px 0 0}.revline a{color:var(--accent)}
+.sosbox{margin:12px 0}
+.sos{scroll-margin-top:130px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--panel)}
+.sos h2{margin:0 0 8px;font-size:20px}
+.sos2{border-color:var(--red);background:var(--redbg)}.sos2 h2{color:var(--red)}
+.sos1{border-color:var(--amber)}
+.sosrow{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.sosrow>b{text-transform:capitalize}
+@media (max-width:640px){.modmore{grid-template-columns:1fr}.sosrow{grid-template-columns:1fr;gap:2px}.seer3>div{padding:10px}.seer3 b{font-size:21px}.seer3 .tier{white-space:normal;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -397,7 +417,7 @@ a.card.feature{display:flex}
   <nav class="toplinks" aria-label="Primary">
     <a href="#home" data-v="home">Cancers</a>
     <a href="#cart" data-v="cart">CAR-T</a>
-    <a href="#outlook" data-v="outlook">Outlook</a>
+    <a href="#outlook" data-v="outlook">Survival</a>
     <a href="#therapies" data-v="therapies" class="opt">Treatments</a>
     <a href="#connections" data-v="connections" class="opt">Connections</a>
     <a href="#symptoms" data-v="symptoms">Symptoms</a>
@@ -431,7 +451,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 // stg.rows: [stage label, what it means, 5-year survival % (number or [low, high]), treatment goal]
 const C = {};
 const SEER = "SEER 5-year relative survival, people diagnosed 2015–2021 (American Cancer Society, Cancer Facts & Figures 2026)";
-const MAP4 = "SEER groups cancers as localized, regional or distant rather than stage I–IV. Here stage I ≈ localized, stage II spans localized–regional (shown as a range), stage III ≈ regional and stage IV ≈ distant.";
+const MAP4 = "US registries (SEER) report survival for three groups — localized, regional and distant — not for stages I–IV. Each stage below shows the SEER group that usually matches it. Where a stage can fall into more than one group, each figure is shown separately.";
+const MAPLY = "SEER groups lymphoma as localized (stage I), regional (stage II) and distant (stages III and IV together), so stages III and IV share one figure.";
 
 C.dlbcl = {name:"Diffuse Large B-Cell Lymphoma (DLBCL)", abbr:"DLBCL", aka:"Large B-cell lymphoma (LBCL), including high-grade B-cell lymphoma and primary mediastinal B-cell lymphoma",
 who:"Most common lymphoma; median age mid-60s", bm:"CD19, CD20, cell of origin (GCB/ABC), MYC/BCL2 rearrangements (double-hit), PET-CT", mods:["cart","bite","adc","mab","chemo"],
@@ -440,7 +461,7 @@ sx:["Rapidly enlarging painless lumps in the neck, armpit or groin","Fever, dren
 early:["A lymph node that keeps growing for more than 2–4 weeks without infection","Night sweats with weight loss","Previous follicular lymphoma or CLL that suddenly speeds up (transformation)"],
 red:["Swelling of face and arms with breathlessness (superior vena cava obstruction)","Back pain with leg weakness or bladder problems (spinal cord compression)","Very high uric acid/potassium or falling urine output after starting treatment (tumor lysis syndrome)"],
 dx:["Excisional or core biopsy of a lymph node (fine-needle aspiration alone is not enough)","Immunohistochemistry and FISH for MYC, BCL2, BCL6 (double/triple-hit)","PET-CT for staging (Lugano); bone marrow biopsy if PET is unclear","LDH, CBC, hepatitis B/C and HIV tests; heart function before anthracyclines","International Prognostic Index (IPI) for risk"],
-stg:{sys:"Lugano stage (I–IV)", src:"SEER 5-year relative survival for DLBCL, diagnosed 2015–2021 (American Cancer Society)", map:"Stage I ≈ SEER localized, II–III ≈ regional, IV ≈ distant.",
+stg:{sys:"Lugano stage (I–IV)", src:"SEER 5-year relative survival for DLBCL, diagnosed 2015–2021 (American Cancer Society)", map:MAPLY,
 rows:[["Stage I","One lymph node region or one organ",74,"Cure: short R-CHOP ± radiation"],["Stage II","Two or more regions on one side of the diaphragm",74,"Cure"],["Stage III","Nodes on both sides of the diaphragm",74,"Cure in most"],["Stage IV","Spread to organs such as bone marrow, liver or lung",58,"Cure still possible; CAR-T if relapse"]],
 note:"Relative survival includes many older people. Younger patients with low IPI have cure rates above 80%. After relapse, second-line CAR-T (axi-cel) improved overall survival in the ZUMA-7 trial."},
 tx:[["First-line",["R-CHOP for 6 cycles, or Pola-R-CHP (polatuzumab vedotin replaces vincristine), which lowered relapse in POLARIX","Radiation to bulky or residual sites in selected patients","Central nervous system prophylaxis considered for high-risk sites"]],
@@ -458,7 +479,7 @@ sx:["Painless swollen lymph nodes that can wax and wane for years","Often no sym
 early:["Painless nodes in several areas that grow slowly","A rise in LDH or a single node growing much faster than the others (possible transformation)"],
 red:["Rapidly enlarging node, new B symptoms or high LDH — biopsy for transformation to DLBCL","Organ compression: leg swelling, kidney obstruction, jaundice"],
 dx:["Excisional lymph node biopsy (grade 1–2, 3A; grade 3B behaves like DLBCL)","PET-CT for staging; biopsy the most PET-avid site","FLIPI prognostic score; GELF criteria decide whether treatment is needed"],
-stg:{sys:"Lugano stage (I–IV)", src:"SEER 5-year relative survival for follicular lymphoma, diagnosed 2015–2021 (American Cancer Society)", map:"Stage I ≈ localized, II–III ≈ regional, IV ≈ distant.",
+stg:{sys:"Lugano stage (I–IV)", src:"SEER 5-year relative survival for follicular lymphoma, diagnosed 2015–2021 (American Cancer Society)", map:MAPLY,
 rows:[["Stage I","One region",97,"Possible cure with radiation"],["Stage II","Several regions, one side of diaphragm",91,"Long-term control; radiation sometimes curative"],["Stage III","Both sides of the diaphragm",91,"Long-term control"],["Stage IV","Bone marrow or organs",87,"Long-term control; many live 20+ years"]],
 note:"Most advanced follicular lymphoma is not considered curable, but median survival now exceeds 20 years."},
 tx:[["Early stage",["Involved-site radiation can cure stage I–II disease"]],["Advanced, low tumor burden",["Watch and wait, or rituximab alone"]],["Advanced, needs treatment",["Bendamustine–rituximab, R-CHOP or obinutuzumab-based chemotherapy; lenalidomide + rituximab ('R²')","Rituximab maintenance in selected patients"]],["Relapse",["Tazemetostat (EZH2), zanubrutinib + obinutuzumab, tafasitamab + R²","Bispecifics: mosunetuzumab (fixed duration), epcoritamab","CAR-T after 2+ lines: axi-cel, tisa-cel, liso-cel"]]],
@@ -489,7 +510,7 @@ sx:["Painless swollen node in the neck, above the collarbone or in the chest","F
 early:["A painless neck node in a young adult that persists beyond a few weeks","Unexplained itching with night sweats"],
 red:["Breathlessness or facial swelling from a large chest mass","Fever on chemotherapy (neutropenic sepsis)"],
 dx:["Excisional node biopsy","PET-CT staging; interim PET guides treatment","Fertility counseling before chemotherapy"],
-stg:{sys:"Lugano stage (I–IV)", src:"SEER 5-year relative survival for Hodgkin lymphoma, diagnosed 2015–2021 (American Cancer Society)", map:"Stage I ≈ localized, II–III ≈ regional, IV ≈ distant.",
+stg:{sys:"Lugano stage (I–IV)", src:"SEER 5-year relative survival for Hodgkin lymphoma, diagnosed 2015–2021 (American Cancer Society)", map:MAPLY,
 rows:[["Stage I","One node region",93,"Cure"],["Stage II","Two or more regions, one side",95,"Cure"],["Stage III","Both sides of the diaphragm",95,"Cure"],["Stage IV","Organ involvement (lung, liver, marrow)",84,"Cure in most"]],
 note:"Survival is higher in younger adults; older adults do less well."},
 tx:[["Early stage",["ABVD for 2–4 cycles ± involved-site radiation, guided by interim PET"]],["Advanced stage",["Nivolumab + AVD (SWOG S1826) improved progression-free survival over brentuximab + AVD","Brentuximab vedotin + AVD (ECHELON-1) or escalated BEACOPP-type regimens (BrECADD in Europe)"]],["Relapse",["Salvage chemotherapy then autologous transplant; brentuximab consolidation","Checkpoint inhibitors (pembrolizumab, nivolumab) work very well in relapsed HL"]]],
@@ -584,7 +605,7 @@ early:["Adults 50–80 with ≥20 pack-years who smoke or quit within 15 years: 
 red:["Coughing more than a teaspoon of blood","Facial and arm swelling (superior vena cava obstruction)","Severe headache, weakness or seizure (brain metastases)","Back pain with leg weakness (spinal cord compression)"],
 dx:["CT chest; PET-CT; brain MRI for stage II and above","Biopsy by bronchoscopy (EBUS) or CT-guided needle; mediastinal node staging","Comprehensive next-generation sequencing (tissue and/or blood ctDNA) for all non-squamous and many squamous cases — before starting immunotherapy","PD-L1 testing"],
 stg:{sys:"AJCC 9th edition TNM (stage I–IV)", src:"SEER 5-year relative survival for NSCLC, diagnosed 2015–2021 (American Cancer Society)", map:MAP4,
-rows:[["Stage I","Tumor ≤4 cm, no nodes",67,"Cure: surgery or stereotactic radiation"],["Stage II","Larger tumor or nearby nodes",[40,67],"Cure: surgery + perioperative immunotherapy/targeted drug"],["Stage III","Mediastinal nodes or invasion",40,"Cure in some: chemoradiation + durvalumab/osimertinib, or surgery"],["Stage IV","Spread beyond the chest",12,"Long-term control; some live years on targeted therapy"]],
+rows:[["Stage I","Tumor ≤4 cm, no nodes",67,"Cure: surgery or stereotactic radiation"],["Stage II","Larger tumor or nearby nodes",[40,67],"Cure: surgery + perioperative immunotherapy/targeted drug"],["Stage III","Mediastinal nodes or invasion",40,"Cure in some: chemoradiation + durvalumab/osimertinib, or surgery"],["Stage IV","IVA: other lung, lining or fluid around the lungs or heart, or one distant spot. IVB: several distant spots",12,"Long-term control; some live years on targeted therapy"]],
 note:"Survival in stage IV depends on biology: people with EGFR or ALK-driven cancer often live 4–5+ years on targeted therapy, far above the population average."},
 tx:[["Early stage (I–III resectable)",["Surgery (lobectomy or segmentectomy for small tumors); stereotactic radiation if inoperable","Perioperative chemo-immunotherapy (nivolumab, pembrolizumab, durvalumab) for stage II–III without EGFR/ALK","Adjuvant osimertinib (EGFR) or alectinib (ALK) after surgery"]],["Unresectable stage III",["Chemoradiation, then durvalumab — or osimertinib for EGFR-mutated (LAURA)"]],["Stage IV with a driver",["EGFR: osimertinib ± chemotherapy, or amivantamab + lazertinib","ALK: alectinib, lorlatinib; neladalkib after alectinib (Nov 2026)","ROS1: repotrectinib, taletrectinib; zidesamtinib after a prior ROS1 TKI (Jul 2026)","KRAS G12C: sotorasib, adagrasib; HER2: trastuzumab deruxtecan, zongertinib, sevabertinib; BRAF, MET, RET, NTRK inhibitors"]],["Stage IV without a driver",["Immunotherapy ± chemotherapy guided by PD-L1; datopotamab deruxtecan and other ADCs later"]]],
 nx:[["Neladalkib (Nelkarmi)","Targeted (ALK)","Accelerated approval Nov 2026","Brain-penetrant; responses after alectinib or several ALK TKIs"],["Zidesamtinib (Jideytro)","Targeted (ROS1)","Approved Jul 2026","Active against ROS1 resistance mutations and brain metastases"],["Amivantamab + lazertinib","Bispecific EGFR-MET + TKI","Approved","MARIPOSA improved survival vs osimertinib"],["Ivonescimab","Bispecific PD-1×VEGF","FDA declined (Nov 2026)","Complete response letter for EGFR-mutant NSCLC with chemotherapy"],["TIL and CAR-T","Cell therapy","Trials","Early activity in checkpoint-refractory NSCLC"]],
@@ -664,7 +685,7 @@ early:["Persistent dyspepsia with alarm features (weight loss, anemia, vomiting,
 red:["Vomiting blood or black tarry stools","Inability to keep food down (outlet obstruction)"],
 dx:["Upper endoscopy with biopsies","CT chest/abdomen/pelvis; endoscopic ultrasound; staging laparoscopy before surgery","Biomarkers: HER2, PD-L1 CPS, MMR/MSI, Claudin 18.2"],
 stg:{sys:"AJCC 8th edition TNM", src:SEER, map:MAP4,
-rows:[["Stage I","Inner layers of stomach wall",77,"Cure: endoscopic resection or surgery"],["Stage II","Deeper or a few nodes",[37,77],"Cure: perioperative chemotherapy + surgery"],["Stage III","Through the wall with more nodes",37,"Cure in some"],["Stage IV","Peritoneum, liver, distant nodes",8,"Control; biomarker-guided therapy"]],
+rows:[["Stage I","Inner layers of stomach wall",77,"Cure: endoscopic resection or surgery"],["Stage II","Deeper or a few nodes",[37,77],"Cure: perioperative chemotherapy + surgery"],["Stage III","Through the wall with more nodes",37,"Cure in some"],["Stage IV","Peritoneum, liver, distant nodes; some growth into nearby organs",8,"Control; biomarker-guided therapy"]],
 note:"Peritoneal spread is common and hard to see on scans; laparoscopy refines staging."},
 tx:[["Resectable",["Perioperative FLOT chemotherapy with gastrectomy; perioperative durvalumab + FLOT improved event-free survival (MATTERHORN)","Endoscopic resection for very early cancers"]],["Advanced, first line",["HER2-positive: trastuzumab + chemotherapy + pembrolizumab (PD-L1 ≥1)","HER2-negative: chemotherapy + nivolumab or pembrolizumab (by PD-L1); Claudin 18.2-positive: zolbetuximab + chemotherapy"]],["Later lines",["Ramucirumab + paclitaxel; trastuzumab deruxtecan (HER2); trifluridine/tipiracil"]]],
 nx:[["Satri-cel (satricabtagene autoleucel)","CAR-T (Claudin 18.2)","Approved in China, Jun 2026","World's first CAR-T approved for a solid tumor — for CLDN18.2+, HER2– gastric/GEJ cancer after ≥2 lines; not approved in the US"],["Zolbetuximab (Vyloy)","Monoclonal antibody (Claudin 18.2)","Approved 2024","First CLDN18.2 drug"],["Bemarituzumab","Antibody (FGFR2b)","Phase 3",""]],
@@ -680,7 +701,7 @@ early:["Barrett's esophagus — endoscopic surveillance and ablation of dysplasi
 red:["Unable to swallow saliva","Vomiting blood","Coughing with every swallow (fistula)"],
 dx:["Endoscopy with biopsy; endoscopic ultrasound","PET-CT","HER2, PD-L1, MMR testing for advanced disease"],
 stg:{sys:"AJCC 8th edition TNM", src:SEER, map:MAP4,
-rows:[["Stage I","Superficial",49,"Cure: endoscopic resection or surgery"],["Stage II","Deeper or nearby nodes",[28,49],"Cure: chemoradiation + surgery"],["Stage III","More nodes or invasion",28,"Cure in some"],["Stage IV","Distant spread",5,"Control; swallowing support"]],note:""},
+rows:[["Stage I","Superficial",49,"Cure: endoscopic resection or surgery"],["Stage II","Deeper or nearby nodes",[28,49],"Cure: chemoradiation + surgery"],["Stage III","More nodes or invasion",28,"Cure in some"],["Stage IV","IVA: invades nearby structures or many nodes. IVB: distant spread",5,"Control; swallowing support"]],note:""},
 tx:[["Locally advanced",["Chemoradiation (CROSS) then surgery, with adjuvant nivolumab if residual disease; or FLOT chemotherapy then surgery for adenocarcinoma","Definitive chemoradiation for squamous cancer, especially of the upper esophagus"]],["Advanced",["Chemotherapy + nivolumab, pembrolizumab or tislelizumab (by PD-L1); trastuzumab for HER2+ adenocarcinoma","Stents or radiation for swallowing"]]],
 nx:[["Perioperative immunotherapy","Checkpoint inhibitors","Trials / approved adjuvant",""],["Claudin 18.2 therapies","Antibodies, CAR-T","Trials","For GEJ adenocarcinoma"]],
 tags:["difficulty swallowing","weight loss","chest pain","hoarseness","heartburn"],
@@ -694,7 +715,7 @@ early:["Cirrhosis or chronic hepatitis B: ultrasound ± AFP every 6 months","Sud
 red:["Sudden severe abdominal pain with low blood pressure (tumor rupture)","Vomiting blood","Confusion (hepatic encephalopathy)"],
 dx:["Multiphase CT or MRI — classic imaging (LI-RADS) is diagnostic without biopsy in cirrhosis","AFP","BCLC staging including Child–Pugh and performance status"],
 stg:{sys:"BCLC (0, A, B, C, D) and AJCC TNM", src:SEER+"; 'liver' includes intrahepatic bile duct cancer", map:MAP4,
-rows:[["Stage I","Single tumor, no vessel invasion",38,"Cure: resection, ablation or transplant"],["Stage II","Several small tumors or vessel invasion",[13,38],"Cure in some (transplant)"],["Stage III","Major vessel invasion or many tumors",13,"Control: TACE, radiation, systemic therapy"],["Stage IV","Spread outside the liver",3,"Control: immunotherapy combinations"]],
+rows:[["Stage I","Single tumor, no vessel invasion",38,"Cure: resection, ablation or transplant"],["Stage II","Several small tumors or vessel invasion",[13,38],"Cure in some (transplant)"],["Stage III","Large multiple tumors, major vein or nearby organ invasion",13,"Control: TACE, radiation, systemic therapy"],["Stage IV","IVA: nearby lymph nodes. IVB: distant spread",3,"Control: immunotherapy combinations"]],
 note:"Patients transplanted within Milan criteria have 5-year survival of about 70%, far above the population averages shown."},
 tx:[["Early",["Surgical resection, ablation, or liver transplant (Milan criteria)","Adjuvant atezolizumab + bevacizumab studied after resection/ablation"]],["Intermediate",["Transarterial chemoembolization (TACE) or radioembolization (Y-90); combinations with systemic therapy in trials"]],["Advanced",["Atezolizumab + bevacizumab, durvalumab + tremelimumab (STRIDE), or nivolumab + ipilimumab first line","Lenvatinib or sorafenib; cabozantinib, regorafenib, ramucirumab (AFP ≥400) later"]]],
 nx:[["GPC3 CAR-T","CAR-T (glypican-3)","Trials","Early responses in advanced HCC"],["Rivoceranib + camrelizumab","TKI + PD-1","Resubmitted to FDA (Oct 2026)","Fourth submission for first-line HCC"]],
@@ -711,8 +732,8 @@ early:["Shared decision on PSA screening for men 55–69; start earlier (40–45
 red:["Back pain with leg weakness, numbness or loss of bladder control — spinal cord compression","Unable to pass urine"],
 dx:["PSA; multiparametric MRI; targeted biopsy","Grade Group and risk group (NCCN); PSMA PET for staging high-risk or recurrent disease","Germline testing for metastatic, high-risk or family history; tumor sequencing for metastatic disease"],
 stg:{sys:"AJCC 8th edition (uses PSA and Grade Group)", src:SEER, map:MAP4,
-rows:[["Stage I","Small, low grade, confined",99.5,"Cure — or active surveillance"],["Stage II","Confined, higher grade or PSA",99.5,"Cure: surgery or radiation"],["Stage III","Through the capsule or high grade",99.5,"Cure in most: radiation + hormones or surgery"],["Stage IV","Nodes, bone or organs",38,"Long-term control; median survival now often >5 years with intensified therapy"]],
-note:"5-year relative survival is above 99% for local and regional disease; 10- and 15-year survival remain very high."},
+rows:[["Stage I","Small, low grade, confined",99.5,"Cure — or active surveillance"],["Stage II","Confined, higher grade or PSA",99.5,"Cure: surgery or radiation"],["Stage III","Through the capsule or high grade",99.5,"Cure in most: radiation + hormones or surgery"],["Stage IV","IVA: nearby (pelvic) lymph nodes only. IVB: distant nodes, bone or organs",38,"Long-term control; median survival now often >5 years with intensified therapy"]],
+note:"The 38% figure applies to distant spread (stage IVB). Stage IVA, with cancer only in nearby pelvic lymph nodes, is counted as regional, where 5-year relative survival is above 99%."},
 tx:[["Localized",["Active surveillance for low risk","Radical prostatectomy or radiation (with 4–24 months of hormone therapy for intermediate/high risk)"]],["Metastatic castration-sensitive",["Androgen deprivation + an AR pathway inhibitor (abiraterone, enzalutamide, apalutamide, darolutamide), ± docetaxel","HRR-mutated: talazoparib + enzalutamide (approved Oct 2026)"]],["Castration-resistant",["Switch hormonal agent, docetaxel/cabazitaxel","PARP inhibitors (olaparib, talazoparib, niraparib combos) for HRR/BRCA","Lutetium-177 PSMA-617 (Pluvicto) for PSMA-positive disease; radium-223 for bone-only","Bone protection"]]],
 nx:[["Talazoparib + enzalutamide","PARP + AR inhibitor","Approved for HRR-mutated mCSPC Oct 2026","TALAPRO-3: 52% lower risk of progression or death"],["Lu-177 PSMA (Pluvicto)","Radioligand therapy","Approved","Targeted radiation delivered to PSMA-expressing cells"],["VIR-5500","PSMA-targeted masked T-cell engager","Fast track Oct 2026","Late-line mCRPC"],["PSMA CAR-T","CAR-T","Trials",""]],
 upd:["Oct 26, 2026: FDA approved talazoparib + enzalutamide for HRR-mutated metastatic castration-sensitive prostate cancer (TALAPRO-3).","Oct 2026: FDA granted fast-track designation to VIR-5500, a PSMA-targeted T-cell engager."],
@@ -727,7 +748,7 @@ early:["Any visible blood in the urine — needs cystoscopy and imaging, even if
 red:["Clots with inability to pass urine","Flank pain with falling urine output (kidney obstruction)"],
 dx:["Urine cytology, cystoscopy; transurethral resection (TURBT) shows depth","CT urogram","Biomarkers for advanced disease: FGFR3, HER2, PD-L1"],
 stg:{sys:"AJCC 8th edition TNM", src:SEER+"; in situ (stage 0) bladder cancer has 5-year survival of about 97%", map:MAP4,
-rows:[["Stage I","Into connective tissue, not muscle (NMIBC)",73,"Cure: TURBT + BCG; bladder preserved"],["Stage II","Into muscle",[41,73],"Cure: chemo/immunotherapy + cystectomy, or bladder-sparing chemoradiation"],["Stage III","Beyond bladder or into pelvic nodes",41,"Cure in some"],["Stage IV","Distant spread",9,"Control: enfortumab vedotin + pembrolizumab"]],
+rows:[["Stage I","Into connective tissue, not muscle (NMIBC)",73,"Cure: TURBT + BCG; bladder preserved"],["Stage II","Into muscle",[41,73],"Cure: chemo/immunotherapy + cystectomy, or bladder-sparing chemoradiation"],["Stage III","Beyond bladder or into pelvic nodes",41,"Cure in some"],["Stage IV","Pelvic or abdominal wall, distant nodes or organs",9,"Control: enfortumab vedotin + pembrolizumab"]],
 note:"Enfortumab vedotin + pembrolizumab (approved 2023) nearly doubled median survival in metastatic disease (31.5 vs 16.1 months) and is not yet reflected in SEER figures."},
 tx:[["Non-muscle-invasive",["TURBT, intravesical BCG; chemotherapy instillations","BCG-unresponsive: nogapendekin alfa (Anktiva) + BCG, now including papillary-only tumors (Oct 2026); TAR-200 device; pembrolizumab; cystectomy"]],["Muscle-invasive",["Cisplatin-eligible: neoadjuvant chemotherapy + durvalumab (NIAGARA) then cystectomy","Cisplatin-ineligible: enfortumab vedotin + pembrolizumab, or durvalumab + enfortumab vedotin (VOLGA, Nov 2026), around cystectomy","Trimodality bladder preservation in selected patients"]],["Metastatic",["Enfortumab vedotin + pembrolizumab first line","Erdafitinib (FGFR3); trastuzumab deruxtecan (HER2 3+); sacituzumab"]]],
 nx:[["Durvalumab + enfortumab vedotin","Immunotherapy + ADC","Approved Nov 2026","VOLGA: 42% lower risk of death vs surgery alone in cisplatin-ineligible MIBC"],["Enfortumab vedotin + pembrolizumab","ADC + immunotherapy","Approved (metastatic 2023; MIBC Nov 2025)","New standard backbone"],["Anktiva (nogapendekin alfa)","IL-15 superagonist","Expanded Oct 2026","Papillary-only BCG-unresponsive NMIBC"]],
@@ -743,7 +764,7 @@ early:["Incidental kidney mass on CT or ultrasound","Von Hippel–Lindau or here
 red:["Heavy blood in urine with clots","Coughing blood or bone pain (spread)"],
 dx:["CT or MRI with contrast; biopsy of small masses in selected cases","Chest imaging; IMDC risk score for metastatic disease"],
 stg:{sys:"AJCC 8th edition TNM", src:SEER, map:MAP4,
-rows:[["Stage I","≤7 cm, confined to kidney",93,"Cure: partial nephrectomy, ablation or surveillance"],["Stage II",">7 cm, confined",[76,93],"Cure: nephrectomy"],["Stage III","Into major veins or nodes",76,"Cure: surgery + adjuvant pembrolizumab"],["Stage IV","Beyond Gerota's fascia or distant",19,"Long-term control; some complete responses"]],note:""},
+rows:[["Stage I","≤7 cm, confined to kidney",93,"Cure: partial nephrectomy, ablation or surveillance"],["Stage II",">7 cm, confined",[76,93],"Cure: nephrectomy"],["Stage III","Into major veins or nodes",76,"Cure: surgery + adjuvant pembrolizumab"],["Stage IV","Beyond the tissue around the kidney, or distant spread",19,"Long-term control; some complete responses"]],note:""},
 tx:[["Localized",["Partial or radical nephrectomy; ablation or active surveillance for small masses","Adjuvant pembrolizumab for high-risk resected clear cell RCC (survival benefit in KEYNOTE-564)"]],["Advanced",["Immunotherapy combinations: nivolumab + ipilimumab, pembrolizumab + axitinib, nivolumab + cabozantinib, pembrolizumab + lenvatinib","Later: belzutifan (HIF-2α), cabozantinib, other TKIs; surgery or radiation of limited metastases"]]],
 nx:[["Belzutifan (Welireg)","HIF-2α inhibitor","Approved","Also prevents tumors in von Hippel–Lindau"],["CD70 CAR-T (allogeneic)","CAR-T","Trials","Among the first solid-tumor CAR-Ts with durable complete responses"]],
 tags:["blood in urine","flank pain","lump","weight loss","fatigue","fever"],
@@ -756,8 +777,8 @@ sx:["Painless lump or swelling in a testicle","Heaviness or dull ache in the scr
 early:["Any firm testicular lump — scrotal ultrasound promptly","Undescended testicle history raises risk"],
 red:["Breathlessness or coughing blood with very high hCG"],
 dx:["Scrotal ultrasound; tumor markers before and after surgery","Radical inguinal orchiectomy (not scrotal biopsy)","CT chest/abdomen/pelvis; IGCCCG risk group for metastatic disease"],
-stg:{sys:"AJCC TNM with serum markers (S)", src:"Approximate SEER 5-year relative survival for testicular cancer (localized ≈99%, regional ≈96%, distant ≈73%)", approx:true, map:MAP4,
-rows:[["Stage I","Confined to testis",99,"Cure: orchiectomy + surveillance"],["Stage II","Abdominal lymph nodes",[96,99],"Cure: chemotherapy or radiation"],["Stage III (IGCCCG good)","Distant spread, good-risk markers",[90,95],"Cure"],["Stage III (poor risk)","Very high markers, non-lung organs",[65,75],"Cure in most"]],
+stg:{sys:"AJCC TNM with serum markers (S)", src:"Approximate SEER 5-year relative survival for testicular cancer (localized ≈99%, regional ≈96%, distant ≈73%); stage III split by IGCCCG risk group", approx:true, map:"Testicular cancer has no stage IV; stage III is split by risk group.",
+rows:[["Stage I","Confined to testis",99,"Cure: orchiectomy + surveillance"],["Stage II","Abdominal lymph nodes",96,"Cure: chemotherapy or radiation"],["Stage III (IGCCCG good)","Distant spread, good-risk markers",[90,95],"Cure"],["Stage III (poor risk)","Very high markers, non-lung organs",[65,75],"Cure in most"]],
 note:"Testicular cancer's stage III includes distant spread; the outlook still remains excellent for most."},
 tx:[["Stage I",["Orchiectomy then surveillance (preferred for most); 1–2 cycles of chemotherapy or radiation for higher relapse risk"]],["Advanced",["BEP or EP chemotherapy by risk group; removal of residual masses (RPLND)","High-dose chemotherapy with stem-cell rescue for relapse"]],["Survivorship",["Fertility (sperm banking before treatment), hearing, kidney, heart and second-cancer follow-up"]]],
 nx:[["Claudin 6 CAR-T","CAR-T","Trials","Responses in relapsed germ cell tumors"]],
@@ -772,8 +793,8 @@ early:["New, persistent bloating or early fullness for more than 2–3 weeks in 
 red:["Vomiting and abdominal distension (bowel obstruction)","Breathlessness (fluid around the lungs)"],
 dx:["Transvaginal ultrasound, CA-125, CT","Diagnosis by surgery or biopsy","Germline BRCA testing for all; tumor HRD testing"],
 stg:{sys:"FIGO / AJCC (I–IV)", src:SEER, map:MAP4,
-rows:[["Stage I","Confined to ovaries/tubes",92,"Cure: surgery ± chemotherapy"],["Stage II","Pelvic spread",[71,92],"Cure in many"],["Stage III","Abdominal spread or nodes",71,"Remission; PARP maintenance; cure in some"],["Stage IV","Outside the abdomen (lung, liver inside)",32,"Control"]],
-note:"Only about 1 in 5 ovarian cancers is found at stage I."},
+rows:[["Stage I","Confined to ovaries/tubes",92,"Cure: surgery ± chemotherapy"],["Stage II","Pelvic spread",[71,92],"Cure in many"],["Stage III","Abdominal lining (most) or lymph nodes only (IIIA1)",71,"Remission; PARP maintenance; cure in some"],["Stage IV","Outside the abdomen (lung, liver inside)",32,"Control"]],
+note:"Most stage III disease counts as distant in registry data. Stage IIIA1 (lymph nodes only) counts as regional, at 71%. Many stage III cancers go into remission, though relapse is common. Only about 1 in 5 ovarian cancers is found at stage I."},
 tx:[["Primary treatment",["Cytoreductive surgery (complete removal of visible disease is key) with carboplatin + paclitaxel; neoadjuvant chemotherapy then interval surgery if extensive","Maintenance: olaparib (BRCA), niraparib, or olaparib + bevacizumab (HRD-positive)"]],["Recurrent",["Platinum-sensitive: platinum doublet ± bevacizumab","Platinum-resistant: mirvetuximab soravtansine (folate receptor-α high), weekly paclitaxel + bevacizumab","Low-grade serous KRAS-mutated: avutometinib + defactinib"]]],
 nx:[["Mirvetuximab (Elahere)","ADC (folate receptor-α)","Approved","First ADC in ovarian cancer; improved survival in platinum-resistant disease"],["Mesothelin & MUC16 CAR-T","CAR-T","Trials",""]],
 tags:["bloating","abdominal pain","pelvic pain","early fullness","urinary problems","abdominal swelling"],
@@ -818,7 +839,7 @@ red:["New severe headache, seizures or weakness — brain metastases are common"
 dx:["Excisional biopsy with Breslow thickness, ulceration, mitoses","Sentinel lymph node biopsy for melanomas >0.8 mm or ulcerated","BRAF testing for stage III–IV; CT/PET and brain MRI for advanced disease"],
 stg:{sys:"AJCC 8th edition", src:SEER, map:MAP4,
 rows:[["Stage I","Thin, ≤2 mm without ulceration (or ≤1 mm ulcerated)",99.5,"Cure: wide excision"],["Stage II","Thicker, node-negative",[76,99.5],"Cure: excision; adjuvant immunotherapy for IIB–C"],["Stage III","Lymph nodes or in-transit spread",76,"Cure in many: neoadjuvant/adjuvant immunotherapy"],["Stage IV","Distant organs",35,"Long-term remission possible: ~4 in 10 alive at 10 years with nivolumab + ipilimumab"]],
-note:"SEER figures for distant disease (35%) understate outcomes in trials of modern immunotherapy."},
+note:"The localized figure is dominated by thin melanomas; thick or ulcerated stage IIB–IIC tumors have a higher risk of returning. SEER figures for distant disease (35%) understate outcomes in trials of modern immunotherapy."},
 tx:[["Localized",["Wide local excision; sentinel node biopsy as indicated","Adjuvant pembrolizumab or nivolumab for stage IIB–IIC"]],["Stage III",["Neoadjuvant pembrolizumab (S1801) or ipilimumab + nivolumab (NADINA) before surgery outperformed surgery-first","Adjuvant anti-PD-1 or dabrafenib + trametinib (BRAF)"]],["Stage IV",["Nivolumab + ipilimumab, nivolumab + relatlimab, or anti-PD-1 alone","BRAF + MEK inhibitors for BRAF V600","Lifileucel (Amtagvi) TIL therapy after anti-PD-1","Tebentafusp for HLA-A*02:01 uveal melanoma"]]],
 nx:[["Intismeran autogene (V940/mRNA-4157)","Personalized mRNA vaccine + pembrolizumab","Phase 3 positive; not yet approved","INTerpath-001: 42% lower risk of recurrence or death in resected stage IIB–IV melanoma (ESMO 2026)"],["Lifileucel (Amtagvi)","TIL cell therapy","Approved Feb 2024","First cell therapy approved for a solid tumor in the US"],["Nivolumab + relatlimab","PD-1 + LAG-3","Approved",""],["Neoadjuvant immunotherapy","Checkpoint inhibitors","Standard emerging","Treating before surgery roughly halves relapse"]],
 upd:["Oct 22, 2026: Full INTerpath-001 results at ESMO: intismeran + pembrolizumab cut recurrence or death by 42% (HR 0.58) vs pembrolizumab alone in resected high-risk melanoma; overall survival immature.","Aug 19, 2026: INTerpath-001 met its primary endpoint — the first positive phase 3 trial of an individualized mRNA cancer therapy."],
@@ -850,9 +871,9 @@ red:["Rapidly growing neck mass with breathing difficulty — possible anaplasti
 dx:["Ultrasound and fine-needle aspiration (Bethesda system); molecular testing of indeterminate nodules","Calcitonin and RET testing for medullary cancer"],
 stg:{sys:"AJCC 8th edition (age ≥55 matters)", src:SEER, map:"Under age 55, differentiated thyroid cancer is only stage I or II. "+MAP4,
 rows:[["Stage I","Most under-55 patients; small tumors over 55",99.5,"Cure"],["Stage II","Distant spread under 55, or larger/nodes over 55",[98,99.5],"Cure in most"],["Stage III","Invasion of nearby structures (over 55)",98,"Cure in most"],["Stage IV","Distant spread over 55; all anaplastic",50,"Control; RAI or targeted therapy"]],
-note:"Anaplastic thyroid cancer has much lower survival than the averages shown."},
+note:"Under age 55, even distant spread is stage II and usually has a better outlook than the distant average. Anaplastic thyroid cancer has much lower survival than the averages shown."},
 tx:[["Differentiated (papillary/follicular)",["Active surveillance for very small papillary cancers; lobectomy or total thyroidectomy","Radioactive iodine for higher risk; TSH suppression"]],["Advanced",["Lenvatinib or sorafenib for RAI-refractory disease; selpercatinib/pralsetinib (RET), dabrafenib + trametinib (BRAF), larotrectinib (NTRK)","Medullary: surgery; selpercatinib for RET-mutant; cabozantinib, vandetanib","Anaplastic BRAF V600E: dabrafenib + trametinib ± pembrolizumab, sometimes enabling surgery"]]],
-nx:[["Neoadjuvant BRAF therapy","Targeted","Practice-changing in anaplastic cancer","Shrinks tumors to allow surgery"]],
+nx:[["Neoadjuvant BRAF therapy","Targeted","Used in anaplastic cancer","Shrinks tumors to allow surgery"]],
 tags:["neck lump","lump","hoarseness","difficulty swallowing"],
 refs:[["Haugen BR, et al. 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer. Thyroid. 2016",pm("2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer")],["Wirth LJ, et al. Efficacy of Selpercatinib in RET-Altered Thyroid Cancers. N Engl J Med. 2020",pm("Efficacy of Selpercatinib in RET-Altered Thyroid Cancers")]]};
 
@@ -915,7 +936,7 @@ blurb:"Glioblastoma and sarcomas: hard-to-treat cancers where the newest cellula
 subs:[["Brain",["gbm"]],["Sarcoma",["sarcoma"]]]}];
 
 // ===== Treatment modalities (like immune mechanisms in AutoimmuneAtlas) =====
-const MODS = {
+const MODS_ALL = {
 cart:{name:"CAR-T cell therapy", short:"CAR-T", color:"#7048e8", d:"A patient's own T cells are collected, given a synthetic chimeric antigen receptor (CAR) that recognizes a tumor protein such as CD19 or BCMA, multiplied, and infused back as a 'living drug' after a short course of chemotherapy. One infusion can produce lasting remissions.", eg:"Kymriah, Yescarta, Tecartus, Breyanzi, Abecma, Carvykti, Aucatzyl; satri-cel (China)"},
 cell:{name:"TIL & TCR cell therapy", short:"TIL/TCR", color:"#9c36b5", d:"Other engineered or expanded T-cell therapies for solid tumors: tumor-infiltrating lymphocytes (TIL) grown from the patient's tumor, and T-cell receptor (TCR) therapies that recognize tumor proteins presented inside the cell.", eg:"Lifileucel (Amtagvi), afamitresgene autoleucel (Tecelra)"},
 bite:{name:"Bispecific T-cell engagers", short:"Bispecifics", color:"#1c7ed6", d:"Off-the-shelf antibodies with two arms: one grabs a T cell (CD3), the other a cancer protein. They redirect the body's own T cells without manufacturing, and share CAR-T's side effects (CRS, ICANS) at lower intensity.", eg:"Blinatumomab, epcoritamab, glofitamab, mosunetuzumab, teclistamab, elranatamab, linvoseltamab, talquetamab, tarlatamab"},
@@ -928,7 +949,16 @@ radioligand:{name:"Radioligand therapy", short:"Radioligand", color:"#5f3dc4", d
 vaccine:{name:"Cancer vaccines", short:"Vaccines", color:"#099268", d:"Personalized mRNA vaccines encode a patient's own tumor neoantigens to train T cells; given after surgery with checkpoint inhibitors. HPV and hepatitis B vaccines prevent cancer.", eg:"Intismeran autogene (melanoma, phase 3 positive), autogene cevumeran (pancreas, trials)"},
 chemo:{name:"Chemotherapy", short:"Chemo", color:"#868e96", d:"Drugs that kill dividing cells. Still curative in lymphomas, leukemias and testicular cancer, and the partner for most immunotherapy and surgery-based cures.", eg:"R-CHOP, FOLFOX, platinum doublets, taxanes, anthracyclines"},
 rad:{name:"Radiation therapy", short:"Radiation", color:"#495057", d:"Precisely targeted radiation, including stereotactic radiosurgery and proton therapy; curative alone or with chemotherapy for many cancers, and fast relief for pain or compression.", eg:"Stereotactic body radiation (SBRT), chemoradiation, brachytherapy"},
-sct:{name:"Stem cell transplant", short:"Transplant", color:"#343a40", d:"High-dose therapy with rescue by the patient's own stem cells (autologous), or replacement of the immune system by a donor's (allogeneic) to fight the cancer.", eg:"Autologous transplant in myeloma; allogeneic transplant in AML/ALL"}};
+sct:{name:"Stem cell transplant", short:"Transplant", color:"#343a40", d:"High-dose therapy with rescue by the patient's own stem cells (autologous), or replacement of the immune system by a donor's (allogeneic) to fight the cancer.", eg:"Autologous transplant in myeloma; allogeneic transplant in AML/ALL"},
+surg:{name:"Surgery", short:"Surgery", color:"#1864ab", d:"Removing the cancer is the oldest treatment and still the main cure for most solid tumors found early. It is often combined with drugs or radiation before or after the operation.", eg:"Lumpectomy, colectomy, lobectomy, prostatectomy, melanoma excision, removal of liver metastases"},
+pall:{name:"Palliative & supportive care", short:"Supportive", color:"#5c940d", d:"Care aimed at symptoms, function and quality of life. It is given alongside cancer treatment from diagnosis onward and is not the same as hospice.", eg:"Pain and nausea control, fatigue programs, nutrition, psychological support, rehabilitation, goals-of-care conversations"}};
+const MODS = Object.fromEntries(["surg","rad","chemo","hormone","targeted","mab","adc","io","bite","cart","cell","sct","radioligand","vaccine","pall"].map(k => [k, MODS_ALL[k]]));
+const MOD_MORE = {
+surg:[["Resectability","Whether a tumor can be fully removed depends on its spread, the vessels and organs it touches, and the person's fitness. Treatment before surgery sometimes makes an unresectable tumor resectable."],["Margins","R0 means no cancer at the cut edge, R1 means cancer seen only under the microscope, and R2 means visible cancer was left behind. R0 is the goal."],["Lymph nodes","A sentinel node biopsy checks only the first draining nodes. Removing many nodes gives more information but can cause lasting swelling (lymphedema)."],["Minimally invasive surgery","Keyhole and robotic surgery often speed recovery, but are not always better: in early cervical cancer, open radical hysterectomy had better survival in the LACC trial."]],
+rad:[["Fractionation","The dose is split into daily fractions so healthy tissue can repair. Shorter courses now match longer ones in many breast and prostate cancers."],["SBRT and radiosurgery","A few very high, precisely aimed doses to small targets such as early lung tumors or brain metastases."],["Brachytherapy","Radioactive sources placed inside or next to the tumor; an essential part of curative treatment for locally advanced cervical cancer."],["Proton therapy","Protons stop at a set depth, which can spare tissue behind the tumor. The clearest role is in children and tumors near critical structures."]],
+chemo:[["Alkylating agents and platinums","Damage DNA (cyclophosphamide, cisplatin, carboplatin). Watch: low blood counts, nausea; kidney, hearing and nerve damage with cisplatin."],["Antimetabolites","Mimic DNA building blocks (5-FU, capecitabine, gemcitabine, cytarabine). Watch: mouth sores, diarrhea, hand–foot syndrome."],["Taxanes and vinca alkaloids","Block cell division (paclitaxel, docetaxel, vincristine). Watch: neuropathy, hair loss, low blood counts."],["Anthracyclines and topoisomerase inhibitors","Doxorubicin, irinotecan, etoposide. Watch: heart damage with anthracyclines, diarrhea with irinotecan."]],
+pall:[["Pain and nausea","Most cancer pain can be controlled with the right combination of medicines, radiation and nerve blocks. Anti-nausea drugs work best when started before chemotherapy."],["Fatigue and neuropathy","Exercise has the best evidence for cancer fatigue. Tell the team early about numbness or tingling, because a dose change may prevent lasting nerve damage."],["Infection","A temperature of 38.0 °C (100.4 °F) or higher during chemotherapy is an emergency."],["Quality of life and goals of care","In a randomized trial in metastatic lung cancer, early palliative care improved quality of life and mood. Talking early about what matters most helps match treatment to a person's goals."],["After treatment","Follow-up covers recurrence checks, fertility, heart and bone health, second cancers, rehabilitation and emotional recovery."]]};
+const NOSURG = ["dlbcl","fl","mcl","hl","cll","all","aml","cml","mm"];
 
 // ===== Connections between cancers (pairs generated from shared features) =====
 const REL_TYPES = {
@@ -944,7 +974,7 @@ const LINKS = [
 ["here","Hereditary breast & ovarian cancer (BRCA1/2, PALB2)",["breast","ovary","prostate","pancreas"],"Testing one relative can protect a whole family."],
 ["target","Mismatch repair deficiency / MSI-H (checkpoint inhibitors)",["crc","endometrial","gastric","ovary"],"Pembrolizumab and dostarlimab are approved for MSI-H/dMMR tumors regardless of site."],
 ["here","Lynch syndrome",["crc","endometrial","ovary","gastric","pancreas"],"Inherited mismatch-repair gene variants."],
-["target","BRAF V600E (BRAF + MEK inhibitors)",["melanoma","crc","nsclc","thyroid","gbm"],"Dabrafenib + trametinib has a tumor-agnostic approval; colorectal needs an added EGFR antibody."],
+["target","BRAF V600E (BRAF + MEK inhibitors)",["melanoma","crc","nsclc","thyroid","gbm"],"Dabrafenib + trametinib is approved for most BRAF V600E solid tumors but not colorectal cancer, which needs a BRAF inhibitor plus an EGFR antibody."],
 ["target","KRAS / RAS inhibitors",["pancreas","nsclc","crc"],"Sotorasib/adagrasib (G12C) and daraxonrasib (pan-RAS, pancreas 2026)."],
 ["target","EGFR (osimertinib, amivantamab, cetuximab)",["nsclc","crc","hnscc"],"Amivantamab now approved in lung and head & neck cancer."],
 ["target","Claudin 18.2 (zolbetuximab, satri-cel CAR-T)",["gastric","esoph","pancreas"],"CLDN18.2 is the first solid-tumor CAR-T target approved anywhere."],
@@ -987,8 +1017,8 @@ const CART_STEPS = [
 ["1 · Referral & evaluation","Days–weeks","Specialist center confirms eligibility: heart, lung, kidney function, infections, performance status."],
 ["2 · Collection (apheresis)","1 day","T cells are filtered from the blood, like a long blood donation."],
 ["3 · Manufacturing","~2–5 weeks","Cells are engineered with the CAR gene (usually a viral vector) and multiplied. 'Bridging' therapy controls the cancer meanwhile."],
-["4 · Lymphodepletion","3 days","Low-dose fludarabine + cyclophosphamide makes room for CAR-T cells to expand."],
-["5 · Infusion","Under an hour","A single bag of cells — often outpatient for lower-toxicity products."],
+["4 · Lymphodepletion","~3–4 days","Low-dose fludarabine + cyclophosphamide makes room for CAR-T cells to expand."],
+["5 · Infusion","1 day, or 2 split doses","Most products are given as one treatment, in one or more bags. Aucatzyl is split into two doses about 10 days apart, set by how much leukemia is in the marrow. Some centers treat selected patients as outpatients."],
 ["6 · Monitoring","~2 weeks nearby, then months","Watch for CRS and neurotoxicity. Since June 2025 the FDA requires staying near the center for 2 weeks (was 4) and no driving for 2 weeks (was 8)."]];
 const CART_TOX = [
 ["Cytokine release syndrome (CRS)","Fever, low blood pressure, low oxygen in the first 1–14 days as CAR-T cells multiply","Tocilizumab, steroids; most cases are low grade"],
@@ -1024,7 +1054,7 @@ const LABS = [
 {g:"Tumor genes (tissue or blood ctDNA)", rows:[["EGFR, ALK, ROS1, RET, MET, BRAF, KRAS G12C, HER2, NTRK, NRG1","Lung adenocarcinoma","Test before first-line therapy — immunotherapy first can harm EGFR/ALK patients"],["KRAS/NRAS, BRAF, HER2","Colorectal","RAS-mutant tumors don't benefit from cetuximab/panitumumab"],["ESR1, PIK3CA, AKT1, PTEN","HR+ breast","ESR1 tracked in blood (ctDNA) to switch to camizestrant"],["BRCA1/2, HRR genes, HRD score","Ovarian, breast, prostate, pancreas","PARP inhibitor eligibility"],["FLT3, NPM1, IDH1/2, KMT2A, TP53","AML","Rapid results guide added targeted drugs"],["BCR::ABL1","CML, Ph+ ALL","Quantitative PCR measures molecular response"],["IDH1/2, MGMT, H3 K27M","Gliomas","Classification and prognosis; vorasidenib eligibility"]]},
 {g:"Immune biomarkers", rows:[["PD-L1 (TPS, CPS)","Lung, stomach, esophagus, head & neck, cervix, TNBC","Guides checkpoint inhibitor use; imperfect predictor"],["MSI-H / dMMR","Any solid tumor (common in colorectal, endometrial, stomach)","Strong predictor of immunotherapy response; also screens for Lynch syndrome"],["Tumor mutational burden (TMB)","Any solid tumor","Pembrolizumab approval converted to full in Oct 2026 with cutoff raised to 13 mutations/Mb"]]},
 {g:"Residual disease and new blood tests", rows:[["MRD (flow, NGS)","ALL, myeloma, CLL, AML","Strongest predictor of cure; now an approval endpoint (iberdomide, 2026)"],["ctDNA after surgery","Colorectal, breast, lung, bladder","Detects microscopic disease; guiding trials of adding or skipping therapy"],["Multi-cancer early detection tests","Screening","Not yet proven to reduce deaths; do not replace standard screening"]]}];
-const AGNOSTIC = [["MSI-H / dMMR","Pembrolizumab, dostarlimab"],["TMB-high (≥13 mut/Mb as of Oct 2026)","Pembrolizumab"],["NTRK fusion","Larotrectinib, entrectinib, repotrectinib"],["BRAF V600E","Dabrafenib + trametinib"],["RET fusion","Selpercatinib"],["HER2 IHC 3+","Trastuzumab deruxtecan"]];
+const AGNOSTIC = [["MSI-H / dMMR","Pembrolizumab, dostarlimab"],["TMB-high (≥13 mut/Mb as of Oct 2026)","Pembrolizumab"],["NTRK fusion","Larotrectinib, entrectinib, repotrectinib"],["BRAF V600E (not colorectal cancer)","Dabrafenib + trametinib, after prior treatment when no good alternative exists. Not for colorectal cancer, which resists BRAF inhibition"],["RET fusion","Selpercatinib"],["HER2 IHC 3+","Trastuzumab deruxtecan"]];
 
 // ===== Drug guide (by class) =====
 const DRUGS = [
@@ -1037,11 +1067,22 @@ const DRUG_REFS = [["FDA Oncology (Cancer) / Hematologic Malignancies Approval N
 
 // ===== Outlook rating scale =====
 const TIERS = [
-{min:90, k:"A", name:"Excellent", c:"#2b8a3e", d:"90% or more alive at 5 years; cure is the usual outcome"},
-{min:70, k:"B", name:"Good", c:"#66a80f", d:"70–89%; cure or long-term control for most"},
-{min:40, k:"C", name:"Moderate", c:"#f08c00", d:"40–69%; many cured or controlled, but relapse is common"},
-{min:15, k:"D", name:"Guarded", c:"#e8590c", d:"15–39%; long-term survival for a minority"},
-{min:0,  k:"E", name:"Serious", c:"#c92a2a", d:"Under 15%; treatment mainly extends life and protects quality of life — new therapies are changing this"}];
+{min:90, name:"Very high survival", c:"#2b8a3e", d:"90% or more"},
+{min:70, name:"High survival", c:"#66a80f", d:"70–89%"},
+{min:40, name:"Intermediate survival", c:"#b86e00", d:"40–69%"},
+{min:15, name:"Low survival", c:"#e8590c", d:"15–39%"},
+{min:0,  name:"Very low survival", c:"#c92a2a", d:"Under 15%"}];
+// SEER 5-year relative survival [localized, regional, distant] and the group(s) each stage I–IV usually falls in.
+// Mapping checked against the SEER Summary Stage 2018 manual (Dec 2026).
+const SEER_MAP = {
+dlbcl:[74,74,58,"L","R","D","D"], fl:[97,91,87,"L","R","D","D"], hl:[93,95,84,"L","R","D","D"],
+nsclc:[67,40,12,"L","LR","R","D"], sclc:[34,20,4,"L","LR","R","D"], breast:[99.5,87,33,"L","LR","R","D"],
+crc:[91,74,15,"L","LR","R","D"], pancreas:[44,17,3,"L","LR","R","D"], gastric:[77,37,8,"L","LR","R","RD"],
+esoph:[49,28,5,"L","LR","R","RD"], hcc:[38,13,3,"L","LR","LR","RD"], prostate:[99.5,99.5,38,"L","L","LR","RD"],
+bladder:[73,41,9,"L","L","R","D"], kidney:[93,76,19,"L","L","R","RD"], ovary:[92,71,32,"L","R","D","D"],
+endometrial:[95,70,19,"L","R","R","D"], cervix:[91,62,20,"L","R","R","D"], melanoma:[99.5,76,35,"L","L","R","D"],
+hnscc:[88,69,37,"L","L","LR","RD"], thyroid:[99.5,98,50,"LR","LRD","R","RD"], sarcoma:[81,58,16,"L","L","LR","RD"]};
+const GN = {L:"Localized", R:"Regional", D:"Distant"};
 
 // ===== Integrative & supportive care (Comp. switch) =====
 const INTEG = [
@@ -1076,7 +1117,7 @@ const EXTRA_UPD = [
 {name:"Tumor-agnostic (TMB-high)", href:"#labs", u:"Oct 2026: Pembrolizumab's TMB-high solid tumor approval converted to traditional approval; cutoff raised from 10 to 13 mutations/Mb."},
 {name:"Cancer statistics", href:"#outlook", u:"Jan 2026: ACS Cancer Statistics 2026 — 5-year survival for all cancers combined reached 70% for diagnoses in 2015–2021; distant-stage survival doubled from 17% to 35% since the mid-1970s."},
 {name:"Marginal zone lymphoma", href:"#cart", u:"Dec 4, 2025: FDA approved liso-cel (Breyanzi) for relapsed/refractory marginal zone lymphoma — the first CAR-T for MZL and Breyanzi's fifth cancer type."}];
-const OUT_REFS = [["Siegel RL, et al. Cancer statistics, 2026. CA Cancer J Clin. 2026","https://pubmed.ncbi.nlm.nih.gov/41528114/"],["American Cancer Society: Cancer Facts & Figures 2026 (Table: 5-year relative survival by stage at diagnosis, 2015–2021)","https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf"],["ACS Pressroom: 70% five-year survival milestone (Jan 2026)","https://pressroom.cancer.org/cancer-statistics-report-2026"],["NCI SEER Cancer Stat Facts","https://seer.cancer.gov/statfacts/html/nhl.html"]];
+const OUT_REFS = [["NCI SEER: Summary Stage 2018 coding manual (how localized, regional and distant are defined)","https://seer.cancer.gov/tools/ssm/"],["Siegel RL, et al. Cancer statistics, 2026. CA Cancer J Clin. 2026","https://pubmed.ncbi.nlm.nih.gov/41528114/"],["American Cancer Society: Cancer Facts & Figures 2026 (Table: 5-year relative survival by stage at diagnosis, 2015–2021)","https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf"],["ACS Pressroom: 70% five-year survival milestone (Jan 2026)","https://pressroom.cancer.org/cancer-statistics-report-2026"],["NCI SEER Cancer Stat Facts","https://seer.cancer.gov/statfacts/html/nhl.html"]];
 
 // WEEKLY-UPDATES-START
 /* Weekly update block — the ONLY part of this file the weekly scheduled task edits.
@@ -1159,7 +1200,7 @@ const WEEKLY = [
 const AREAS = AREA_DEF.map(a => ({id: a.id, name: a.name, short: a.short, color: a.color, blurb: a.blurb, spec: a.spec,
   subs: a.subs.map(([n, ids], i) => ({id: a.id + "-s" + i, name: n, diseases: ids.map(id => { const d = Object.assign({}, C[id], {id}); if (!d.name) throw new Error("missing " + id); return d; })}))}));
 const DIS = [];
-AREAS.forEach(a => a.subs.forEach(s => s.diseases.forEach(d => { d.area = a; d.sub = s; d.tx = d.tx || []; d.nx = d.nx || []; d.refs = d.refs || []; d.mods = d.mods || ["chemo"]; DIS.push(d); })));
+AREAS.forEach(a => a.subs.forEach(s => s.diseases.forEach(d => { d.area = a; d.sub = s; const sm = SEER_MAP[d.id]; if (sm) { d.stg.s = {L: sm[0], R: sm[1], D: sm[2]}; d.stg.grp = sm.slice(3); d.stg.rows.forEach((r, i) => { const v = d.stg.grp[i].split("").map(g => d.stg.s[g]); r[2] = v.length === 1 ? v[0] : [Math.min(...v), Math.max(...v)]; }); } d.tx = d.tx || []; d.nx = d.nx || []; d.refs = d.refs || []; d.mods = (d.mods || ["chemo"]).slice(); if (!NOSURG.includes(d.id)) d.mods.push("surg"); d.mods.push("pall"); DIS.push(d); })));
 const BYID = Object.fromEntries(DIS.map(d => [d.id, d]));
 const RELS = REL.filter(r => BYID[r[0]] && BYID[r[1]]);
 const relsOf = id => RELS.filter(r => r[0] === id || r[1] === id).map(r => ({o: r[0] === id ? r[1] : r[0], t: r[2], n: r[3]}));
@@ -1188,7 +1229,11 @@ const mid = p => Array.isArray(p) ? (p[0] + p[1]) / 2 : p;
 const tierOf = p => p == null ? null : TIERS.find(t => mid(p) >= t.min);
 const pctTxt = (p, approx) => p == null ? "—" : Array.isArray(p) ? `${p[0] === 99.5 ? ">99" : p[0]}–${p[1] === 99.5 ? ">99" : p[1]}%` : (p === 99.5 ? ">99%" : (approx ? "≈" : "") + p + "%");
 const meter = p => { const t = tierOf(p); if (!t) return ""; const n = 5 - TIERS.indexOf(t); return `<span class="meter" role="img" aria-label="${t.name} outlook">${[0,1,2,3,4].map(i => `<i style="background:${i < n ? t.c : "var(--line)"}"></i>`).join("")}</span>`; };
-const tierBadge = p => { const t = tierOf(p); return t ? `<span class="tier" style="--t:${t.c}">${t.k} · ${t.name}</span>` : ""; };
+const tierBadge = p => { const t = tierOf(p); return t ? `<span class="tier" style="--t:${t.c}">${t.name}</span>` : ""; };
+// Values shown for one stage: one entry per SEER group, or the single published estimate
+const stageVals = (d, i) => { const s = d.stg, r = s.rows[i]; return s.grp ? s.grp[i].split("").reduce((o, g) => { const e = o.find(x => x.p === s.s[g]); if (e) e.g += " or " + GN[g].toLowerCase(); else o.push({g: GN[g], p: s.s[g]}); return o; }, []) : [{g: "", p: r[2]}]; };
+const stageTxt = (d, i) => stageVals(d, i).map(x => (x.g ? x.g + " " : "") + pctTxt(x.p, d.stg.approx && !d.stg.grp)).join(" or ");
+const stageBg = (d, i) => { const c = stageVals(d, i).map(x => (tierOf(x.p) || {c: "var(--line)"}).c); return c.length === 1 ? c[0] : `linear-gradient(90deg,${c.map((x, j) => `${x} ${j / c.length * 100}% ${(j + 1) / c.length * 100}%`).join(",")})`; };
 
 const SECS = [["ov","Overview"],["stg","Stage & outlook"],["sx","Symptoms"],["early","Early detection"],["red","Red flags"],["dx","Diagnosis"],["tx","Treatment"],["nx","Newest therapies"],["cx","Connections"],["upd","Recent updates"],["refs","References"]];
 const has = (d, k) => (k === "red" ? d.red && d.red.length : k === "upd" ? d.upd && d.upd.length : k === "nx" ? d.nx && d.nx.length : true);
@@ -1203,6 +1248,7 @@ try { ALT_ON = localStorage.getItem("oncoatlas.alt") !== "off"; } catch (e) {}
 window.ONCO_PAGES = [
   {id: "learn", t: "Learning Center", d: "Guided topics from cancer biology to survivorship.", k: "education basics pathway topics glossary", subs: []},
   {id: "explore", t: "Interactive Tools", d: "Biomarker explorer, trial finder, TNM concepts and survival statistics explained.", k: "biomarker mutation clinical trials tnm hazard ratio survival prevention screening", subs: [["explore-mutations","Biomarker explorer"],["explore-tnm","TNM staging concepts"],["explore-resistance","How resistance develops"],["explore-trials","Clinical trial finder"],["explore-survival","Survival statistics"]]},
+  {id: "examples", t: "Learn by Example", d: "Follow a breast cancer treatment pathway, decode a pathology report, and explore landmark trials and 50 years of survival.", k: "decision tree pathway pathology report decoder margins grade ki-67 landmark trials history survival trends lead-time bias overdiagnosis", subs: [["examples-pathway","Breast cancer treatment pathway"],["examples-report","Pathology report decoder"],["examples-trials","Landmark trials"],["examples-history","Survival since the 1970s"]]},
   {id: "lab", t: "Research Lab", d: "Hands-on models of the tumor ecosystem, immune cells, signaling and treatment response.", k: "simulator simulation tumor evolution microenvironment immune cells signaling network clone clonal", subs: [["lab-microenvironment","Tumor ecosystem"],["lab-immunity","Immune cells"],["lab-network","Signaling network"],["lab-response","Treatment response & evolution"]]},
   {id: "frontiers", t: "Research Frontiers", d: "Design a CAR-T cell, see how tumors escape immunity, and compare shared targets.", k: "car-t engineering design immunotherapy resistance immune escape antigen loss exhaustion cross-cancer targets ntrk braf her2", subs: [["frontiers-cart","CAR-T engineering"],["frontiers-resistance","Immunotherapy resistance"],["frontiers-compare","Cross-cancer targets"],["frontiers-evidence","Evidence desk"]]},
   {id: "metabolism", t: "Metabolic Theory", d: "The Warburg effect, mitochondria, ketogenic diets and the Seyfried debate.", k: "warburg glycolysis glucose glutamine ketone ketogenic keto diet mitochondria seyfried lactate press-pulse metabolic therapy", subs: [["metabolism-theories","Two theories"],["metabolism-bioenergetics","Mitochondria & energy"],["metabolism-simulator","Metabolic simulator"],["metabolism-therapy","Metabolic therapy"],["metabolism-evidence","Evidence & debate"]]}
@@ -1230,7 +1276,7 @@ function renderSide(cur) {
       </div>
     </div>`).join("") +
     `<h4 style="margin-top:18px">Across cancers</h4><div class="tlinks">
-      ${[["cart","CAR-T & cell therapy"],["outlook","Stage & outlook ratings"],["therapies","Treatment types"],["connections","Connections map"],["symptoms","Symptom finder"],["labs","Biomarkers & tests"],["drugs","Drug guide"],["integrative","Integrative care"],["updates","What's new"],["about","About & sources"]].map(([k,l]) => `<a href="#${k}" class="${cur === k ? "on" : ""} ${k === "integrative" ? "altonly" : ""}">${esc(l)}</a>`).join("")}
+      ${[["cart","CAR-T & cell therapy"],["outlook","Stage & survival"],["therapies","Treatment types"],["connections","Connections map"],["symptoms","Symptom finder"],["labs","Biomarkers & tests"],["drugs","Drug guide"],["integrative","Integrative care"],["updates","What's new"],["about","About & sources"]].map(([k,l]) => `<a href="#${k}" class="${cur === k ? "on" : ""} ${k === "integrative" ? "altonly" : ""}">${esc(l)}</a>`).join("")}
     </div>` +
     `<h4 style="margin-top:18px">Learn &amp; explore</h4><div class="tlinks">
       ${window.ONCO_PAGES.map(p => { const open = pageOf(cur) === p; return `<a href="#${p.id}" class="${open ? "on" : ""}">${esc(p.t)}</a>${open && p.subs.length ? `<div class="psub">${p.subs.map(([k, l]) => `<a href="#${k}" class="${cur === k ? "on" : ""}">${esc(l)}</a>`).join("")}</div>` : ""}`; }).join("")}
@@ -1252,20 +1298,22 @@ function stageBlock(d) {
   const s = d.stg;
   return `<div class="card stgcard">
     <div class="stghead"><div><small>Staging system</small><b>${esc(s.sys)}</b></div><a class="xlink" href="#outlook">Compare all cancers →</a></div>
-    ${s.rows.map(([lbl, desc, p, goal]) => { const t = tierOf(p); return `
-      <div class="stgrow" style="--t:${t ? t.c : "var(--line)"}">
+    ${s.grp ? `<div class="seer3">${["L","R","D"].map(g => `<div style="--t:${tierOf(s.s[g]).c}"><small>${GN[g]}</small><b>${pctTxt(s.s[g], s.approx)}</b>${tierBadge(s.s[g])}</div>`).join("")}</div><div class="seercap">What the registry reports: 5-year relative survival by how far the cancer had spread. Below: how that lines up with stages.</div>` : ""}
+    ${s.rows.map(([lbl, desc, p, goal], i) => { const v = stageVals(d, i); return `
+      <div class="stgrow" style="--t:${v.length === 1 ? tierOf(v[0].p).c : "var(--muted)"}">
         <div class="stglbl"><b>${esc(lbl)}</b><span>${esc(desc)}</span></div>
-        <div class="stgval"><span class="pct">${pctTxt(p, s.approx)}</span><span class="pl">5-yr survival</span></div>
-        <div class="stgrate">${meter(p)}${tierBadge(p)}</div>
-        <div class="stggoal"><small>Treatment goal</small>${esc(goal)}</div>
+        <div class="stgval">${v.map(x => `<div style="--t:${tierOf(x.p).c}"><span class="pct">${pctTxt(x.p, s.approx)}</span><span class="pl">${x.g ? "if " + x.g.toLowerCase() : "5-yr survival"}</span></div>`).join("")}</div>
+        <div class="stgrate">${v.length === 1 ? meter(p) + tierBadge(p) : `<span class="muted" style="font-size:13px">Depends on where it has spread</span>`}</div>
+        <div class="stggoal"><small>Usual treatment goal</small>${esc(goal)}</div>
       </div>`; }).join("")}
     <div class="stgfoot">${s.note ? `<p>${esc(s.note)}</p>` : ""}<p class="muted"><b>Source:</b> ${esc(s.src)}. ${esc(s.map || "")} ${s.approx ? "Figures marked ≈ or shown as ranges are approximate." : ""}</p></div>
   </div>`;
 }
+const evType = st => /declin/i.test(st) ? "FDA declined" : /china/i.test(st) ? "Approved outside US" : /phase 3 positive|positive phase 3/i.test(st) ? "Positive trial, not approved" : /not yet approved|investigational|breakthrough/i.test(st) ? "In clinical trials" : /^trials \/ approved/i.test(st) ? "Some uses approved, others in trials" : /accelerated/i.test(st) ? "FDA accelerated approval" : /^(full approval|expanded|(fda-)?approved|tumor-agnostic)/i.test(st) ? "FDA approved" : /priority review|fda decision|resubmitted/i.test(st) ? "Under FDA review" : /standard|practice|^used/i.test(st) ? "Used in practice" : "In clinical trials";
 function nxTable(d) {
   return `<div class="card ddt"><div class="ddrow g4 head"><div>Therapy</div><div>Type</div><div>Status (${new Date(SITE_UPDATED + "T12:00:00Z").toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})})</div><div>Why it matters</div></div>${d.nx.map(([n, k, st, w]) => {
     const isCell = /CAR-T|TCR|TIL|cell/i.test(k);
-    return `<div class="ddrow g4 ${isCell ? "cellrow" : ""}"><div class="nm">${esc(n)}${NEW_TXT.has(n) ? NEWB : ""}${isCell ? ` <span class="newb" style="background:#7048e8">CELL</span>` : ""}</div><div>${esc(k)}</div><div><span class="st8 ${/approv|standard/i.test(st) && !/not approved|declined|China/i.test(st) ? "ok" : /declin|not/i.test(st) ? "no" : "tr"}">${esc(st)}</span></div><div class="sim">${esc(w || "—")}</div></div>`; }).join("")}</div>`;
+    return `<div class="ddrow g4 ${isCell ? "cellrow" : ""}"><div class="nm">${esc(n)}${NEW_TXT.has(n) ? NEWB : ""}${isCell ? ` <span class="newb" style="background:#7048e8">CELL</span>` : ""}</div><div>${esc(k)}</div><div><b class="evt">${evType(st)}</b><span class="st8 ${/approv|standard/i.test(st) && !/not approved|declined|China/i.test(st) ? "ok" : /declin|not/i.test(st) ? "no" : "tr"}">${esc(st)}</span></div><div class="sim">${esc(w || "—")}</div></div>`; }).join("")}</div>`;
 }
 function cxBlock(d) {
   const rs = relsOf(d.id);
@@ -1282,12 +1330,12 @@ function vHome() {
   const nUpd = DIS.reduce((t, d) => t + (d.upd ? d.upd.length : 0), 0) + EXTRA_UPD.length;
   const miniNodes = AREAS.map((a, i) => { const ang = -Math.PI / 2 + (i / AREAS.length) * Math.PI * 2; return `<circle cx="${(60 + 44 * Math.cos(ang)).toFixed(1)}" cy="${(60 + 44 * Math.sin(ang)).toFixed(1)}" r="5.5" fill="${a.color}"/>`; }).join("");
   const miniEdges = [[0,3],[0,5],[1,4],[2,6],[3,7],[1,6],[4,5],[2,5],[0,7]].map(([x, y]) => { const a = -Math.PI / 2 + (x / AREAS.length) * Math.PI * 2, b = -Math.PI / 2 + (y / AREAS.length) * Math.PI * 2; return `<path d="M${(60 + 44 * Math.cos(a)).toFixed(1)} ${(60 + 44 * Math.sin(a)).toFixed(1)} Q60 60 ${(60 + 44 * Math.cos(b)).toFixed(1)} ${(60 + 44 * Math.sin(b)).toFixed(1)}" stroke="currentColor" stroke-opacity=".35" fill="none"/>`; }).join("");
-  const s4 = DIS.filter(d => d.stg.rows.length === 4 && !d.stg.approx && /SEER|Society/.test(d.stg.src)).map(d => [d, d.stg.rows[0][2], d.stg.rows[3][2]]);
+  const s4 = DIS.filter(d => d.stg.s && !d.stg.approx).map(d => [d, d.stg.s.L, d.stg.s.D]);
   return `
   <div class="hero">
     <h1>OncoAtlas</h1>
     <p class="checked">Checked for new approvals, trial results and cell therapies: <b>${fmtDate(SITE_UPDATED)}</b></p>
-    <p class="lede">A plain-language guide to ${DIS.length} common cancers, organized by where they start — with an outlook rating for every stage, the newest treatments (especially CAR-T and other cell therapies), and how cancers connect through shared targets, genes and risk factors.</p>
+    <p class="lede">A plain-language guide to ${DIS.length} common cancers, organized by where they start — with survival figures for every stage, the newest treatments (especially CAR-T and other cell therapies), and how cancers connect through shared targets, genes and risk factors.</p>
     <div class="stats">
       <div class="stat"><b>${DIS.length}</b><span>cancers</span></div>
       <div class="stat"><b>${AREAS.length}</b><span>body systems</span></div>
@@ -1296,14 +1344,14 @@ function vHome() {
       <div class="stat"><b>${RELS.length}</b><span>documented links</span></div>
       <div class="stat"><b>${nUpd}</b><span>dated updates</span></div>
     </div>
-    <p class="scope-note"><b>How the outlook ratings work:</b> each stage gets a letter (A–E) based on 5-year relative survival from US cancer registry data — a proxy for the chance that treatment succeeds. Figures describe people diagnosed in 2015–2021, before many of the newest therapies (<a href="#outlook" style="color:var(--accent);text-decoration:none;font-weight:500">rating method →</a>).</p>
+    <p class="scope-note"><b>How to read the survival figures:</b> they are averages from US cancer registries for people diagnosed years ago, before many of the newest therapies. They are not cure rates or personal predictions (<a href="#outlook" style="color:var(--accent);text-decoration:none;font-weight:500">how stages are matched →</a>).</p>
   </div>
   <section class="start" aria-labelledby="start-title">
     <h2 id="start-title">Start with what you know</h2>
     <p>Choose the route that best matches your situation. This is a reference tool, not a diagnosis.</p>
     <div class="start-grid">
       <a class="card start-card" style="--c:#7048e8" href="#cart"><small>Newest treatments</small><b>CAR-T & cell therapy</b><p>How it works, the ${CART.length} approved products, results, side effects, and what's coming — including solid tumors and in-body CAR-T.</p></a>
-      <a class="card start-card" style="--c:#2b8a3e" href="#outlook"><small>I have a diagnosis</small><b>Stage-by-stage outlook</b><p>Compare 5-year survival and treatment goals for stage I–IV across all ${DIS.length} cancers, then open any cancer for details.</p></a>
+      <a class="card start-card" style="--c:#2b8a3e" href="#outlook"><small>I have a diagnosis</small><b>Survival by stage</b><p>Compare 5-year survival and treatment goals for stage I–IV across all ${DIS.length} cancers, then open any cancer for details.</p></a>
       <a class="card start-card" style="--c:#c92a2a" href="#symptoms"><small>I have symptoms</small><b>Symptoms, early signs & red flags</b><p>See which cancers share a symptom, screening advice, and warnings that need urgent care.</p></a>
     </div>
   </section>
@@ -1311,10 +1359,10 @@ function vHome() {
     <div><b>CAR-T cell therapy in 2026</b><p>${CART.length} CAR-T products are now FDA-approved for blood cancers — anito-cel (Zenddmya) became the third BCMA CAR-T for myeloma in December. This year also brought the first CAR-T approved for a solid tumor (Claudin 18.2 in gastric cancer, China), full approval for brexu-cel in mantle cell lymphoma, and in vivo CAR-T made inside the body, which produced complete responses in lymphoma and MRD-negative remissions in myeloma in early trials.</p><span class="n" style="color:#7048e8">Open the CAR-T guide →</span></div>
     <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="#7048e8" fill-opacity=".15" stroke="#7048e8" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i => { const a = i * Math.PI / 4; const x1 = 60 + 30 * Math.cos(a), y1 = 60 + 30 * Math.sin(a), x2 = 60 + 44 * Math.cos(a), y2 = 60 + 44 * Math.sin(a); return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}M${x2.toFixed(1)} ${y2.toFixed(1)}l${(6 * Math.cos(a + 0.6)).toFixed(1)} ${(6 * Math.sin(a + 0.6)).toFixed(1)}M${x2.toFixed(1)} ${y2.toFixed(1)}l${(6 * Math.cos(a - 0.6)).toFixed(1)} ${(6 * Math.sin(a - 0.6)).toFixed(1)}" stroke="#7048e8" stroke-width="2.2" stroke-linecap="round"/>`; }).join("")}<circle cx="60" cy="60" r="11" fill="#7048e8"/></svg>
   </a>
-  <h2>Outlook at a glance</h2>
-  <p class="secnote">5-year relative survival at stage I and stage IV (SEER, 2015–2021). Open <a href="#outlook" style="color:var(--accent);text-decoration:none">Stage &amp; outlook</a> for every stage and cancer.</p>
+  <h2>Survival at a glance</h2>
+  <p class="secnote">5-year relative survival when the cancer is localized versus distant at diagnosis (SEER). Open <a href="#outlook" style="color:var(--accent);text-decoration:none">Stage &amp; survival</a> for every stage and cancer.</p>
   <div class="card glance">${s4.sort((a, b) => mid(b[2]) - mid(a[2])).map(([d, a, b]) => `<a href="#${d.id}" class="glrow"><span class="glnm"><span class="dot" style="background:${d.area.color}"></span>${esc(d.abbr)}</span><span class="glbar"><i style="width:${mid(a)}%;background:${tierOf(a).c};opacity:.35"></i><i style="width:${mid(b)}%;background:${tierOf(b).c}"></i></span><span class="glv">${pctTxt(a)} → <b>${pctTxt(b)}</b></span></a>`).join("")}
-    <div class="gllegend"><span><i style="opacity:.35;background:var(--muted)"></i>Stage I</span><span><i style="background:var(--muted)"></i>Stage IV</span></div></div>
+    <div class="gllegend"><span><i style="opacity:.35;background:var(--muted)"></i>Localized</span><span><i style="background:var(--muted)"></i>Distant</span></div></div>
   ${(() => { const out = DIS.filter(d => !s4.some(([x]) => x === d)); return out.length ? `<p class="secnote" style="margin-top:8px">Not shown: ${out.map(d => `<a href="#${d.id}" style="color:var(--accent);text-decoration:none">${esc(d.abbr)}</a>`).join(", ")} — these are staged differently (for example by risk group or blood counts rather than I–IV) or lack comparable registry data; their outlook is on each cancer's page.</p>` : ""; })()}
   <div class="emerg">
     <h3>Cancer emergencies — get same-day or emergency care</h3>
@@ -1342,7 +1390,7 @@ function vHome() {
     <a class="card dcard" href="#drugs"><b>Drug guide</b><p>From CAR-T to ADCs and targeted pills: what they treat and key side effects.</p></a>
     <a class="card dcard altonly" href="#integrative"><b>Integrative care</b><p>Exercise, diet, mind-body therapies and supplement interactions — with evidence ratings.</p></a>
     <a class="card dcard" href="#updates"><b>What's new</b><p>Dated approvals and major trial results, newest first.</p></a>
-    <a class="card dcard" href="#about"><b>About &amp; sources</b><p>Scope, how ratings are built, companion atlases, and limitations.</p></a>
+    <a class="card dcard" href="#about"><b>About &amp; sources</b><p>Scope, how survival is shown, companion atlases, and limitations.</p></a>
   </div>
   ${DISC}`;
 }
@@ -1358,7 +1406,7 @@ function vArea(a) {
     <div class="grid">${s.diseases.map(d => `
       <a class="card dcard" style="border-top:3px solid ${a.color}" href="#${d.id}">
         <b>${esc(d.name)}</b><p>${esc(d.ov)}</p>
-        <div class="minirate">${d.stg.rows.map(r => `<span title="${esc(r[0])}: ${pctTxt(r[2], d.stg.approx)}" style="background:${tierOf(r[2]) ? tierOf(r[2]).c : "var(--line)"}">${esc(r[0].replace(/^Stage /, ""))}</span>`).join("")}</div>
+        <div class="minirate">${d.stg.rows.map((r, i) => `<span title="${esc(r[0])}: ${esc(stageTxt(d, i))}" style="background:${stageBg(d, i)}">${esc(r[0].replace(/^Stage /, ""))}</span>`).join("")}</div>
         ${d.nx.some(n => /CAR-T|TCR|TIL/.test(n[1])) ? `<span class="badge" style="background:color-mix(in srgb,#7048e8 12%,transparent);color:#7048e8;border-color:color-mix(in srgb,#7048e8 30%,transparent)">Cell therapy</span>` : ""}
         ${d.upd && d.upd.length ? `<span class="badge" style="background:var(--greenbg);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)">Updated 2026</span>` : ""}
       </a>`).join("")}
@@ -1381,8 +1429,9 @@ function vDisease(d) {
   <div class="pills">${SECS.filter(([k]) => has(d, k)).map(([k, l]) => `<button class="pill ${k === "stg" || k === "nx" ? "hl" : ""}" data-jump="${k}">${l}</button>`).join("")}</div>
   <p class="lede sec" id="sec-ov">${esc(d.ov)}</p>
   ${sourceNote(d.refs, "Evidence for this cancer", true)}
-  <h2 class="sec" id="sec-stg">Stage &amp; outlook rating</h2>
-  <p class="secnote">5-year relative survival by stage, rated A (excellent) to E (serious). It estimates how often treatment succeeds in a population — not what will happen to one person.</p>
+  <p class="revline">News last checked ${fmtDate(SITE_UPDATED)} · Not reviewed by a clinician · <a href="https://github.com/ojlise/oncology/issues" target="_blank" rel="noopener">Report an error ↗</a></p>
+  <h2 class="sec" id="sec-stg">Stage &amp; survival</h2>
+  <p class="secnote">Survival describes large groups of people diagnosed years ago. It is not a cure rate, a measure of how well one treatment works, or a prediction for one person. Your own stage subgroup, tumor biology and health matter more than these averages.</p>
   ${stageBlock(d)}
   <div class="two" style="margin-top:14px">
     <div class="card sec" id="sec-sx"><h3>Symptoms</h3>${list(d.sx, c)}</div>
@@ -1412,30 +1461,30 @@ function vDisease(d) {
 let OUT = {area: "all", sort: "area"};
 function vOutlook() {
   let rows = DIS.filter(d => OUT.area === "all" || d.area.id === OUT.area);
-  const last = d => mid(d.stg.rows[d.stg.rows.length - 1][2]);
-  if (OUT.sort === "s1") rows = rows.slice().sort((a, b) => mid(b.stg.rows[0][2]) - mid(a.stg.rows[0][2]));
+  const last = d => d.stg.s ? d.stg.s.D : mid(d.stg.rows[d.stg.rows.length - 1][2]), first = d => d.stg.s ? d.stg.s.L : mid(d.stg.rows[0][2]);
+  if (OUT.sort === "s1") rows = rows.slice().sort((a, b) => first(b) - first(a));
   if (OUT.sort === "s4") rows = rows.slice().sort((a, b) => last(b) - last(a));
-  if (OUT.sort === "gap") rows = rows.slice().sort((a, b) => (mid(b.stg.rows[0][2]) - last(b)) - (mid(a.stg.rows[0][2]) - last(a)));
+  if (OUT.sort === "gap") rows = rows.slice().sort((a, b) => (first(b) - last(b)) - (first(a) - last(a)));
   return `
-  <div class="crumbs"><a href="#home">Home</a> › Stage &amp; outlook</div>
-  <h1>Stage &amp; outlook ratings</h1>
-  <p class="lede">For each cancer and stage: the 5-year relative survival rate, an outlook rating from A to E, and the usual goal of treatment. The gap between stage I and stage IV shows how much early detection matters.</p>
-  <h2>The rating scale</h2>
-  <div class="card ddt">${TIERS.map(t => `<div class="ddrow c2"><div class="nm"><span class="tier" style="--t:${t.c}">${t.k} · ${t.name}</span> ${meter(t.min === 0 ? 5 : t.min + 1)}</div><div>${esc(t.d)}</div></div>`).join("")}</div>
-  <div class="altnote" style="margin-top:12px"><b>What "5-year relative survival" means:</b> the share of people alive 5 years after diagnosis compared with people of the same age and sex without cancer. It is a proxy for treatment success — many people alive at 5 years are cured, though some live with controlled cancer and some cancers (breast, prostate, CLL) can recur later. It does not reflect a person's own health, tumor genetics, or treatments approved after 2021.</div>
+  <div class="crumbs"><a href="#home">Home</a> › Stage &amp; survival</div>
+  <h1>Stage &amp; survival</h1>
+  <p class="lede">Compare 5-year relative survival and treatment goals across cancers. US registries report survival for localized, regional and distant cancer, so each stage shows the group that usually matches it.</p>
+  <h2>Survival bands</h2>
+  <div class="card ddt">${TIERS.map(t => `<div class="ddrow c2"><div class="nm"><span class="tier" style="--t:${t.c}">${t.name}</span> ${meter(t.min === 0 ? 5 : t.min + 1)}</div><div>${esc(t.d)}</div></div>`).join("")}</div>
+  <div class="altnote" style="margin-top:12px"><b>What "5-year relative survival" means:</b> the share of people alive 5 years after diagnosis compared with people of the same age and sex without cancer. It is not a cure rate and does not show how well a treatment works: some people alive at 5 years are cured, others are living with cancer, and some cancers (breast, prostate, CLL) can return later. Earlier detection alone can also raise it (<a href="#examples-history" style="color:var(--accent)">see why →</a>). It does not reflect a person's own health, tumor genetics, or treatments approved after 2021.</div>
   <h2>All cancers by stage</h2>
   <div class="netctl" style="margin-bottom:10px">
     <div class="chips"><button class="chip ${OUT.area === "all" ? "on" : ""}" data-oa="all">All</button>${AREAS.map(a => `<button class="chip ${OUT.area === a.id ? "on" : ""}" data-oa="${a.id}"><span class="dot" style="background:${a.color};display:inline-block;margin-right:6px"></span>${esc(a.short)}</button>`).join("")}</div>
-    <div class="seg"><span>Sort</span>${[["area","By organ"],["s1","Stage I"],["s4","Stage IV / highest risk"],["gap","Biggest early-detection gap"]].map(([k, l]) => `<button data-os="${k}" class="${OUT.sort === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="seg"><span>Sort</span>${[["area","By organ"],["s1","Localized / lowest risk"],["s4","Distant / highest risk"],["gap","Largest gap"]].map(([k, l]) => `<button data-os="${k}" class="${OUT.sort === k ? "on" : ""}">${l}</button>`).join("")}</div>
   </div>
   <div class="card ddt outtab">
     <div class="ddrow og head"><div>Cancer</div><div>Stage I / lowest risk</div><div>Stage II</div><div>Stage III</div><div>Stage IV / highest risk</div></div>
     ${rows.map(d => `<div class="ddrow og"><div class="nm"><a href="#${d.id}">${esc(short(d.name))}</a><div class="muted" style="font-weight:400;font-size:12px">${esc(d.stg.sys)}</div></div>
-      ${[0,1,2,3].map(i => { const r = d.stg.rows[i]; if (!r) return `<div class="ocell empty"><span class="muted">—</span></div>`; const t = tierOf(r[2]); return `<div class="ocell" style="--t:${t ? t.c : "var(--line)"}"><span class="olbl">${esc(r[0])}</span><b>${pctTxt(r[2], d.stg.approx)}</b>${t ? `<span class="ok2">${t.k}</span>` : ""}</div>`; }).join("")}</div>`).join("")}
+      ${[0,1,2,3].map(i => { const r = d.stg.rows[i]; if (!r) return `<div class="ocell empty"><span class="muted">—</span></div>`; const t = tierOf(r[2]); const v = stageVals(d, i); return `<div class="ocell" style="--t:${v.length === 1 && t ? t.c : "var(--muted)"}"><span class="olbl">${esc(r[0])}</span>${v.map(x => `<span class="oval" style="--t:${tierOf(x.p).c}"><b>${pctTxt(x.p, d.stg.approx)}</b>${v.length > 1 ? `<small>${x.g.toLowerCase()}</small>` : ""}</span>`).join("")}</div>`; }).join("")}</div>`).join("")}
   </div>
   <p class="secnote" style="margin-top:8px">Cancers without TNM stages (leukemias, myeloma, brain tumors) show their own risk groups in the same columns. ≈ marks approximate figures from published series rather than SEER.</p>
   <h2>How stage I–IV is mapped</h2>
-  <div class="card">${list([MAP4, "Lymphomas use the Lugano system: SEER localized ≈ stage I, regional ≈ stages II–III, distant ≈ stage IV.", "Myeloma uses R-ISS (3 stages); CLL uses CLL-IPI risk groups; AML uses ELN genetic risk; CML uses phases; ALL uses age; glioma uses WHO grade and molecular markers.", "SEER figures in this table come from the American Cancer Society's Cancer Facts & Figures 2026 (people diagnosed 2015–2021) unless the cancer page notes another source."])}</div>
+  <div class="card">${list([MAP4, "Lymphomas: " + MAPLY, "Ovarian cancer: SEER counts most stage III disease (spread to the abdominal lining) as distant; only stage IIIA1 (lymph nodes only) counts as regional.", "Prostate, kidney, head and neck, and some other cancers: stage IV can mean nearby spread only, which has much better survival than distant spread.", "Myeloma uses R-ISS (3 stages); CLL uses CLL-IPI risk groups; AML uses ELN genetic risk; CML uses phases; ALL uses age; glioma uses WHO grade and molecular markers.", "SEER figures in this table come from the American Cancer Society's Cancer Facts & Figures 2026 (people diagnosed 2015–2021) unless the cancer page notes another source."])}</div>
   <h2>Why survival keeps rising</h2>
   <div class="grid concepts">${CONCEPTS.map(([t, x]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>
   <h2>References</h2>
@@ -1448,7 +1497,7 @@ function vCart() {
   return `
   <div class="crumbs"><a href="#home">Home</a> › CAR-T &amp; cell therapy</div>
   <h1>CAR-T &amp; cell therapy</h1>
-  <p class="lede">CAR-T cell therapy reprograms a patient's own T cells to find and kill cancer. A single infusion can produce remissions lasting years in lymphoma, leukemia and myeloma — cancers that had run out of options. In 2026 the field is moving into solid tumors, earlier lines of treatment, and CAR-T cells made inside the body.</p>
+  <p class="lede">CAR-T cell therapy reprograms a patient's own T cells to find and kill cancer. One treatment can produce remissions lasting years in lymphoma, leukemia and myeloma — cancers that had run out of options. In 2026 the field is moving into solid tumors, earlier lines of treatment, and CAR-T cells made inside the body.</p>
   ${sourceNote(CART_REFS, "Sources")}
   <h2>How it works</h2>
   <div class="cartsteps">${CART_STEPS.map(([t, d2, x]) => `<div class="wf-step"><small>${esc(t)}</small><b>${esc(d2)}</b><p>${esc(x)}</p></div>`).join("")}</div>
@@ -1562,13 +1611,82 @@ function vTherapies(focus) {
   <div class="card mcard sec ${focus === k ? "focus" : ""}" id="mod-${k}" style="--c:${m.color}">
     <h2>${esc(m.name)}</h2>
     <p>${esc(m.d)}</p>
-    <div class="chipline">${DIS.filter(d => d.mods.includes(k)).map(d => dchip(d.id)).join("")}</div>
+    <div class="chipline">${k === "pall" ? `<span class="muted">Part of care for every cancer in the atlas</span>` : DIS.filter(d => d.mods.includes(k)).map(d => dchip(d.id)).join("")}</div>
+    ${MOD_MORE[k] ? `<div class="modmore">${MOD_MORE[k].map(([h, t]) => `<div><b>${esc(h)}</b><p>${esc(t)}</p></div>`).join("")}</div>` : ""}
     <div class="mdrugs"><b>Examples:</b> ${esc(m.eg)}${k === "cart" ? ` · <a class="xlink" href="#cart">Full CAR-T guide →</a>` : ""}</div>
   </div>`).join("")}
   ${DISC}`;
 }
 
 let picked = new Set();
+// Symptom safety: [level 2 = emergency, 1 = same-day/prompt, 0 = book a visit, what to do, common non-cancer causes]
+const SX_CARE = {
+"chest pain":[2,"Could be a heart attack, a blood clot in the lung or a collapsed lung. Call 911 now if you have it or it comes and goes.","Heartburn, muscle strain, angina, pneumonia, anxiety"],
+"breathlessness":[2,"Sudden or worsening breathlessness is an emergency: heart attack, lung clot, severe asthma or pneumonia. Call 911.","Asthma, COPD, infection, heart failure, anemia, anxiety"],
+"coughing blood":[2,"More than a few streaks, or any with breathlessness or chest pain: call 911. Any amount needs prompt medical care.","Bronchitis, pneumonia, lung clot, nosebleed draining back"],
+"confusion":[2,"New confusion is an emergency: stroke, serious infection, low blood sugar or abnormal salt or calcium levels. Call 911.","Infection, medicines, low blood sugar, stroke"],
+"seizures":[2,"A first seizure, or one lasting over 5 minutes, needs 911.","Epilepsy, low blood sugar, alcohol withdrawal, infection"],
+"weakness":[2,"Sudden weakness, especially on one side, may be a stroke. Leg weakness with back pain may be spinal cord compression. Call 911.","Stroke, nerve compression, low blood sugar, viral illness"],
+"vision changes":[2,"Sudden loss of vision or double vision may be a stroke or eye emergency. Call 911.","Need for glasses, migraine, cataract, diabetes"],
+"black stools":[2,"Black, tarry stools can mean bleeding in the stomach. Get emergency care now, and call 911 if faint or vomiting blood.","Iron tablets, bismuth, stomach ulcer"],
+"headache":[1,"Call 911 for a sudden worst-ever headache, or one with fever and stiff neck, weakness, confusion or after a head injury.","Tension headache, migraine, sinus infection, medicine overuse"],
+"fever":[1,"During cancer treatment, 38.0 °C (100.4 °F) or higher is an emergency. Otherwise see someone if it lasts over 3 days or you feel very unwell.","Viral and bacterial infections"],
+"infections":[1,"Fever with shaking chills, confusion or fast breathing may be sepsis: call 911.","Common exposures, diabetes, some medicines"],
+"bleeding":[1,"Bleeding that won't stop, or with dizziness or fainting, needs 911.","Blood thinners, injury, platelet or clotting problems"],
+"bruising":[1,"Unexplained bruises with fever, bleeding or tiny red-purple spots need same-day care.","Minor bumps, aging skin, blood thinners"],
+"blood in stool":[1,"Heavy bleeding, dizziness or fainting: call 911. Otherwise see a clinician soon, at any age.","Hemorrhoids, anal fissure, infection, inflammatory bowel disease"],
+"blood in urine":[1,"Needs a prompt check even if it stops. Go the same day for clots, fever, or if you can't pass urine.","Urinary infection, kidney stones, enlarged prostate"],
+"vomiting":[1,"Get emergency care if there is blood, severe belly pain, or you can't keep fluids down.","Stomach virus, food poisoning, migraine, pregnancy"],
+"abdominal pain":[1,"Sudden, severe pain, a rigid belly, or pain with fever, fainting or repeated vomiting is an emergency.","Indigestion, gallstones, infection, constipation, appendicitis"],
+"back pain":[1,"With leg weakness, numbness around the groin or loss of bladder or bowel control, go to the emergency department now.","Muscle strain, arthritis, disc problems"],
+"jaundice":[1,"Yellow skin or eyes needs same-day care; go to the emergency department if you also have fever or confusion.","Gallstones, hepatitis, medicines, alcohol-related liver disease"],
+"leg swelling":[1,"One swollen, painful leg may be a blood clot: get same-day care. With breathlessness or chest pain, call 911.","Vein problems, injury, heart or kidney disease, medicines"],
+"swelling":[1,"Swelling of the face, neck or arms with breathlessness is an emergency.","Allergy, injury, infection, vein problems"],
+"difficulty swallowing":[1,"If you can't swallow your saliva or have trouble breathing, call 911.","Reflux, tonsillitis, dry mouth, esophageal spasm"],
+"kidney problems":[1,"Passing little or no urine needs same-day care.","Dehydration, medicines, high blood pressure, diabetes"],
+"urinary problems":[1,"If you can't pass urine at all, get emergency care.","Urinary infection, enlarged prostate, overactive bladder"],
+"vaginal bleeding":[1,"Soaking a pad an hour for two hours, or bleeding with faintness or in pregnancy, needs emergency care.","Hormone changes, fibroids, polyps, pregnancy"],
+"postmenopausal bleeding":[1,"Any bleeding after menopause needs a prompt check, even once.","Thinning of the vaginal lining, polyps, hormone therapy"],
+"testicular swelling":[1,"Sudden severe pain may be a twisted testicle: go to the emergency department at once.","Fluid (hydrocele), infection, varicose veins"],
+"thirst":[1,"Extreme thirst with confusion, vomiting or passing a lot of urine needs same-day care.","Diabetes, dehydration, medicines"],
+"new diabetes":[1,"High sugar with vomiting, fast breathing or drowsiness is an emergency.","Type 2 diabetes, steroid medicines"],
+"chills":[1,"Shaking chills with confusion or fast breathing may be sepsis: call 911.","Infection"],
+"fatigue":[0,"","Poor sleep, stress, thyroid problems, anemia, depression"],
+"weight loss":[0,"See a clinician if you lose weight without trying (about 5% over 6–12 months).","Thyroid disease, diabetes, depression, gut conditions"],
+"night sweats":[0,"","Menopause, infection, medicines, anxiety"],
+"swollen lymph nodes":[0,"See a clinician if a node is hard, growing, above the collarbone, or lasts over 2–4 weeks.","Colds, throat and skin infections"],
+"lump":[0,"Have any new lump checked that is growing, hard, or lasts over 2–3 weeks.","Cysts, fatty lumps, swollen glands, fibroadenoma"],
+"breast lump":[0,"Have any new breast lump checked promptly; most are not cancer.","Cysts, fibroadenoma, hormonal changes"],
+"neck lump":[0,"In an adult, a neck lump lasting over 2–3 weeks needs an exam.","Infection, thyroid nodule, cyst"],
+"cough":[0,"See a clinician if it lasts over 3 weeks or changes.","Colds, asthma, reflux, post-nasal drip, some blood pressure medicines"],
+"hoarseness":[0,"See a clinician if it lasts over 3 weeks; noisy breathing is an emergency.","Laryngitis, voice strain, reflux"],
+"bone pain":[0,"Get prompt care if severe, worse at night, or after a minor fall.","Injury, arthritis, low vitamin D"],
+"bloating":[0,"See a clinician if it is present most days for over 2–3 weeks.","Diet, constipation, irritable bowel, menstrual cycle"],
+"bowel changes":[0,"See a clinician if it lasts over 3 weeks. No stool or gas with vomiting is an emergency.","Diet, infection, irritable bowel, medicines"],
+"itching":[0,"","Dry skin, eczema, allergy, medicines"],
+"changing mole":[0,"Have a changing, bleeding or unusual mole examined soon.","Harmless moles, age spots, seborrheic keratosis"],
+"pale skin":[1,"Get same-day care with breathlessness, fainting or bleeding.","Low iron, chronic illness, naturally pale skin"],
+"abdominal swelling":[1,"Sudden or painful swelling, or swelling with fever or breathlessness, needs same-day care.","Gas, constipation, liver or heart disease"],
+"pelvic pain":[1,"Sudden severe pain, or any pelvic pain in pregnancy, is an emergency.","Period pain, ovarian cyst, infection, endometriosis"],
+"flank pain":[1,"With fever, or if you can't pass urine, get care the same day.","Kidney stone, kidney infection, muscle strain"],
+"pain":[1,"Sudden, severe or fast-worsening pain needs urgent care.","Injury, arthritis, infection"],
+"personality change":[1,"A sudden change, or one with confusion, fever or weakness, is an emergency: call 911.","Depression, infection, medicines, dementia"],
+"heartburn":[1,"Chest pressure, or pain spreading to the arm, jaw or back, may be a heart attack: call 911.","Acid reflux, some foods and medicines"],
+"indigestion":[1,"With chest pressure, sweating or breathlessness it may be a heart attack: call 911.","Acid reflux, ulcer, anti-inflammatory medicines"],
+"nausea":[1,"With chest discomfort, sweating or breathlessness it may be a heart attack: call 911.","Stomach virus, medicines, pregnancy, migraine"],
+"breast swelling":[1,"A red, warm, quickly swelling breast needs a prompt exam. If antibiotics don't clear it, ask about inflammatory breast cancer.","Infection (mastitis), hormonal changes"],
+"skin dimpling":[0,"Have new breast dimpling checked promptly.","Scar tissue, injury, natural shape"],
+"nipple discharge":[0,"See a clinician promptly if it is bloody, clear, or from one side only.","Hormones, medicines, blocked duct"],
+"mouth sore":[0,"See a dentist or clinician about a sore that hasn't healed in 2–3 weeks.","Canker sore, denture rubbing, infection"],
+"anemia":[1,"Get same-day care for chest pain, breathlessness or fainting. Unexplained iron deficiency needs its cause found.","Low iron intake, heavy periods, chronic disease"]};
+const SX_GEN = "Many everyday conditions cause this. See a clinician if it is new and lasts more than 2–3 weeks, or sooner if it is severe.";
+function sosFor(tags) {
+  const c = tags.map(t => [t, SX_CARE[t] || [0, "", ""]]).sort((a, b) => b[1][0] - a[1][0]), top = c[0][1][0];
+  return `<div class="sos sos${top}" role="alert"><h2>${top === 2 ? "This may be an emergency — don't wait to look up causes" : top === 1 ? "Some of these can need urgent care" : "When to see a clinician"}</h2>
+    ${top === 2 ? `<p><b>If you have ${esc(c.filter(x => x[1][0] === 2).map(x => x[0]).join(" or "))} now, call 911 or your local emergency number.</b></p>` : ""}
+    ${c.map(([t, x]) => `<div class="sosrow"><b>${esc(t)}</b><div>${esc(x[1] || SX_GEN)}${x[2] ? `<div class="muted">Common non-cancer causes: ${esc(x[2])}.</div>` : ""}</div></div>`).join("")}
+    <p class="muted" style="margin:8px 0 0">This is not a complete list. Trust your instincts: if something feels seriously wrong, get help now.</p></div>`;
+}
 function vSymptoms() {
   const counts = {};
   DIS.forEach(d => d.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
@@ -1578,8 +1696,9 @@ function vSymptoms() {
   <div class="crumbs"><a href="#home">Home</a> › Symptom finder</div>
   <h1>Symptom finder</h1>
   <p class="lede">Select symptoms to see which cancers in the atlas list them, ranked by how many match. Almost all of these symptoms are far more often caused by something other than cancer — use this to prepare questions for a clinician, not to self-diagnose.</p>
+  <div class="card k-red sosbox"><h3>Call 911 or your local emergency number now for:</h3>${list(["Chest pain, pressure or tightness, or sudden trouble breathing — even if you aren't sure it is serious","Sudden weakness, numbness, confusion, trouble speaking or seeing, or the worst headache of your life","A seizure, fainting, coughing or vomiting blood, or bleeding that won't stop"], "#c92a2a")}</div>
   <div class="chips">${tags.map(t => `<button class="chip ${picked.has(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-  ${picked.size ? `
+  ${picked.size ? `${sosFor([...picked])}<h2>Cancers that list these symptoms</h2><p class="secnote">Listed by number of matches, not by how likely they are. Read the notes above first.</p>
     <div class="hit"><b>${hits.length}</b> cancer${hits.length === 1 ? "" : "s"} match · <a href="#symptoms" data-clear="1" style="color:var(--accent)">clear selection</a></div>
     <div class="grid">${hits.map(({d, n}) => `
       <a class="card dcard" style="border-top:3px solid ${d.area.color}" href="#${d.id}">
@@ -1596,7 +1715,7 @@ function vLabs() {
   <p class="lede">Tests on blood and tumor tissue now decide treatment as much as the organ of origin does. Ask whether comprehensive biomarker testing has been done before starting treatment for advanced cancer.</p>
   ${sourceNote([["NCI: Biomarker testing for cancer treatment","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment"],["Oncology Nursing News: October 2026 FDA approvals (TMB-high)","https://www.oncnursingnews.com/view/october-2026-fda-approvals-7-cancer-updates-for-oncology-nurses"]], "Sources")}
   <h2>Tumor-agnostic approvals</h2>
-  <p class="secnote">Approved for any solid tumor carrying the biomarker, regardless of where it started.</p>
+  <p class="secnote">Approved across solid tumors that carry the biomarker, usually after earlier treatment. Exceptions are noted.</p>
   ${table(["Biomarker", "Drug(s)"], AGNOSTIC, "c2")}
   ${LABS.map(g => `<h2>${esc(g.g)}</h2>${table(["Test", "Used in", "What it shows and caveats"], g.rows)}`).join("")}
   ${DISC}`;
@@ -1649,16 +1768,30 @@ function vUpdates() {
   <div class="disc">Items are checked weekly against FDA, journal and oncology news sources; last checked ${fmtDate(SITE_UPDATED)}. Other recent changes may exist; confirm with prescribing information before acting.</div>`;
 }
 
+const CORRECTIONS = [
+["Dec 25, 2026","Survival by stage: stopped estimating ranges and letter grades. Lymphoma stage III and most ovarian stage III are now matched to distant survival, which lowered figures that were too high (ovarian stage III 71% → 32%). Stage II bladder, kidney and melanoma are now matched to localized survival."],
+["Dec 25, 2026","Prostate stage IV: separated nearby lymph node spread (IVA, above 99%) from distant spread (IVB, 38%)."],
+["Dec 25, 2026","Lung stage IV: now explains that stage IVA can stay within the chest."],
+["Dec 25, 2026","BRAF V600E: dabrafenib + trametinib is not approved for colorectal cancer."],
+["Dec 25, 2026","CAR-T: infusion is not always one bag; Aucatzyl uses two split doses."],
+["Dec 25, 2026","Symptom finder: emergency advice and common non-cancer causes now appear before any cancer results."],
+["Dec 24, 2026","Research Lab: the treatment-response simulator showed resistant cells dying faster than sensitive ones; corrected."],
+["Dec 23, 2026","Updated several outdated approval statuses, including anito-cel and nivolumab + AVD."]];
 function vAbout() {
   return `
   <div class="crumbs"><a href="#home">Home</a> › About &amp; sources</div>
   <h1>About &amp; sources</h1>
-  <p class="lede">OncoAtlas is a plain-language reference to ${DIS.length} common cancers, with a focus on the newest treatments — especially CAR-T and other cell therapies — and a consistent stage-by-stage outlook rating. It is a companion to <a href="https://ojlise.github.io/autoimmune/" target="_blank" rel="noopener" style="color:var(--accent)">AutoimmuneAtlas</a>, <a href="https://ojlise.github.io/rheumatology/" target="_blank" rel="noopener" style="color:var(--accent)">RheumAtlas</a> and <a href="https://ojlise.github.io/neurology/" target="_blank" rel="noopener" style="color:var(--accent)">NeuroAtlas</a>.</p>
-  <div class="card"><h3>Each cancer page includes</h3>${list(["Specialty, main treatment types, key biomarkers, and who is typically affected","A stage I–IV (or risk-group) table with 5-year survival, an A–E outlook rating, and the usual treatment goal","Symptoms, early detection and screening, red flags, diagnosis","Treatment by stage, newest therapies with their November 2026 status, connections to other cancers, dated updates and references"])}</div>
-  <h2>How the outlook rating is built</h2>
-  <div class="card">${list(["Survival figures: 5-year relative survival from SEER via the American Cancer Society's Cancer Facts & Figures 2026 (diagnosed 2015–2021) where available; otherwise the source is named on the page and figures are marked ≈ or given as ranges","Stage II is shown as the range between SEER localized and regional survival because SEER does not report AJCC stages","Ratings: A ≥90%, B 70–89%, C 40–69%, D 15–39%, E <15% — ranges are rated by their midpoint","'Treatment goal' summarizes standard intent (cure, long-term control, or extending life) for that stage"])}</div>
+  <p class="lede">OncoAtlas is a plain-language reference to ${DIS.length} common cancers, with a focus on the newest treatments — especially CAR-T and other cell therapies — and consistent stage-by-stage survival information. It is a companion to <a href="https://ojlise.github.io/autoimmune/" target="_blank" rel="noopener" style="color:var(--accent)">AutoimmuneAtlas</a>, <a href="https://ojlise.github.io/rheumatology/" target="_blank" rel="noopener" style="color:var(--accent)">RheumAtlas</a> and <a href="https://ojlise.github.io/neurology/" target="_blank" rel="noopener" style="color:var(--accent)">NeuroAtlas</a>.</p>
+  <div class="card"><h3>Each cancer page includes</h3>${list(["Specialty, main treatment types, key biomarkers, and who is typically affected","5-year survival by how far the cancer had spread, how that lines up with stage I–IV (or risk group), and the usual treatment goal","Symptoms, early detection and screening, red flags, diagnosis","Treatment by stage, newest therapies with their current approval status, connections to other cancers, dated updates and references"])}</div>
+  <h2>How survival is shown</h2>
+  <div class="card">${list(["Survival figures: 5-year relative survival from SEER via the American Cancer Society's Cancer Facts & Figures 2026 (diagnosed 2015–2021) where available; otherwise the source is named on the page and figures are marked ≈ or given as ranges","SEER does not report AJCC stages. Each stage shows the SEER group that usually matches it, based on the SEER Summary Stage manual; where a stage can fall into two groups, both figures are shown","Color bands (90%+, 70–89%, 40–69%, 15–39%, under 15%) only describe the survival figure. They are not grades of the cancer, the treatment or the person","'Treatment goal' summarizes standard intent (cure, long-term control, or extending life) for that stage"])}</div>
+  <h2 id="sec-status">What the approval labels mean</h2>
+  ${table(["Label", "Meaning"], [["FDA approved","Full FDA approval for the stated use"],["FDA accelerated approval","Approved on early evidence, such as tumor response; benefit still has to be confirmed"],["Some uses approved, others in trials","Check which use applies"],["Used in practice","Used or recommended without a specific FDA approval for that use"],["Under FDA review","An application is with the FDA"],["Positive trial, not approved","A large trial met its goal, but there is no FDA approval yet"],["In clinical trials","Investigational; early results may not hold up"],["Approved outside US","Not available in the US outside trials"],["FDA declined","The FDA turned down the application as submitted"]], "c2")}
+  <h2 id="sec-corrections">Review and corrections</h2>
+  <p class="secnote">Medical reviewer: none yet. Found a mistake? <a href="https://github.com/ojlise/oncology/issues" target="_blank" rel="noopener" style="color:var(--accent)">Report it on GitHub ↗</a></p>
+  ${table(["Date", "What changed"], CORRECTIONS, "c2")}
   <h2>Limitations</h2>
-  <div class="card">${list(["Survival statistics lag behind treatment advances by 5–10 years and do not reflect an individual's age, health, or tumor biology", "Drug approvals, labels and guidelines change; check current prescribing information", "Recent approvals and trial results were checked against FDA, journal and news sources in November 2026; content has not been reviewed by an oncologist", "Some reference links open a PubMed search for the cited title rather than the article page", "Approval status is for the United States unless stated (satri-cel is approved only in China)"], "var(--amber)")}</div>
+  <div class="card">${list(["Survival statistics lag behind treatment advances by 5–10 years and do not reflect an individual's age, health, or tumor biology", "Drug approvals, labels and guidelines change; check current prescribing information", "Recent approvals and trial results were checked against FDA, journal and news sources in November 2026; no part of the site has been reviewed by an oncologist or other clinician", "Some reference links open a PubMed search for the cited title rather than the article page", "Approval status is for the United States unless stated (satri-cel is approved only in China)"], "var(--amber)")}</div>
   <div class="disc">For emergencies, call your local emergency number. This site does not provide medical advice.</div>`;
 }
 
@@ -1711,10 +1844,12 @@ $view.addEventListener("click", e => {
   if (!c) return;
   const t = c.dataset.t;
   picked.has(t) ? picked.delete(t) : picked.add(t);
+  const urgent = picked.has(t) && SX_CARE[t] && SX_CARE[t][0] === 2;
+  if (urgent) setTimeout(() => { const b = document.querySelector(".sos"); if (b) b.scrollIntoView({behavior: "smooth", block: "start"}); }, 60);
   const y = window.scrollY; $view.innerHTML = vSymptoms(); window.scrollTo({top: y});
 });
 
-const SITE_PAGES = [["cart","CAR-T & cell therapy","car-t cart bispecific crs icans cell therapy til tcr"],["outlook","Stage & outlook ratings","survival stage prognosis rating"],["therapies","Treatment types","immunotherapy chemotherapy radiation targeted vaccine"],["connections","Connections map","lynch brca shared risk factors smoking hpv"],["symptoms","Symptom finder","symptoms signs"],["labs","Biomarkers & tests","tumor markers psa cea ctdna mrd galleri msi pd-l1"],["drugs","Drug guide","side effects drugs medicines"],["integrative","Integrative care","diet exercise supplements acupuncture"],["updates","What's new","news approvals fda updates"],["about","About & sources","sources method limitations"]];
+const SITE_PAGES = [["cart","CAR-T & cell therapy","car-t cart bispecific crs icans cell therapy til tcr"],["outlook","Stage & survival","survival stage prognosis rating"],["therapies","Treatment types","immunotherapy chemotherapy radiation targeted vaccine"],["connections","Connections map","lynch brca shared risk factors smoking hpv"],["symptoms","Symptom finder","symptoms signs"],["labs","Biomarkers & tests","tumor markers psa cea ctdna mrd galleri msi pd-l1"],["drugs","Drug guide","side effects drugs medicines"],["integrative","Integrative care","diet exercise supplements acupuncture"],["updates","What's new","news approvals fda updates"],["about","About & sources","sources method limitations"]];
 function searchPages(q) {
   const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (q.trim().length < 2) return [];
@@ -1773,6 +1908,7 @@ try { document.getElementById("chk").textContent = fmtDate(SITE_UPDATED); } catc
 
 <script src="./learning.js"></script>
 <script src="./explore.js"></script>
+<script src="./examples.js"></script>
 <script src="./research-lab.js"></script>
 <script src="./stage3.js"></script>
 <script src="./stage4.js"></script>
